@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIREME — Career Management &amp; Job Application Platform</title>
+  <meta name="description" content="HIREME is a refined career management, resume optimization, and job application tracking platform." />
+
+  <!-- Google Fonts: DM Serif Display, DM Sans, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <style>
+    /* =========================================================
+       HIREME — FOREST GREEN × CHAMPAGNE DESIGN SYSTEM
+    ========================================================= */
+    :root {
+      --forest: #183C32;
+      --forest-dark: #102A23;
+      --green: #315D4B;
+      --green-soft: #E8EFEA;
+      --champagne: #F5F0E5;
+      --ivory: #FAF8F3;
+      --gold: #D8C8A7;
+      --gold-dark: #9B8356;
+      --ink: #292F2A;
+      --ink-muted: #5C665E;
+      --white: #FFFFFF;
+      --border: #E4DDD0;
+      --danger: #9B2C2C;
+      --danger-bg: #FDF2F2;
+      --warning: #975A16;
+      --warning-bg: #FEF9EC;
+      --success: #1E5631;
+      --success-bg: #EDF7F0;
+      --info: #2B4C7E;
+      --info-bg: #EEF4FB;
+
+      --font-serif: 'DM Serif Display', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-italic: 'Cormorant Garamond', Georgia, serif;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 8px rgba(24, 60, 50, 0.05);
+      --shadow-md: 0 10px 28px rgba(24, 60, 50, 0.08);
+      --transition: 0.2s ease;
+      --sidebar-w: 248px;
+      --sidebar-collapsed-w: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+    button, input, select, textarea { font-family: inherit; font-size: 0.94rem; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    code {
+      background: rgba(24, 60, 50, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .hidden { display: none !important; }
+    .serif-heading { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; margin: 0; color: var(--forest); }
+    .editorial-italic { font-family: var(--font-italic); font-style: italic; font-weight: 600; font-size: 1.08em; }
+    .accent-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 0 0 10px;
+    }
+    .accent-eyebrow.dark { color: var(--green); }
+    .muted-text { color: var(--ink-muted); }
+    .small-text { font-size: 0.84rem; }
+    :focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+
+    /* =========================================================
+       LOADING SCREEN
+    ========================================================= */
+    .preloader {
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--forest);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .preloader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader-mark { display: flex; align-items: center; gap: 12px; animation: pulseSoft 1.6s ease-in-out infinite; }
+    .preloader-bar {
+      width: 180px; height: 2px; background: rgba(216, 200, 167, 0.25);
+      border-radius: 999px; overflow: hidden;
+    }
+    .preloader-bar-fill {
+      width: 45%; height: 100%; background: var(--gold);
+      border-radius: 999px; animation: slideBar 1.1s ease-in-out infinite;
+    }
+    .preloader-caption { font-size: 0.82rem; color: rgba(245, 240, 229, 0.78); letter-spacing: 0.08em; }
+    @keyframes pulseSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+    @keyframes slideBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+    /* Brand Mark */
+    .brand-mark { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-monogram {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--gold); color: var(--forest);
+      font-family: var(--font-serif); font-size: 1.25rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-monogram.dark { background: var(--forest); color: var(--champagne); }
+    .brand-wordmark {
+      font-family: var(--font-serif); letter-spacing: 0.14em;
+      font-size: 1.12rem; color: var(--white); line-height: 1;
+    }
+    .brand-wordmark.dark { color: var(--forest); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: var(--radius-sm);
+      font-weight: 600; font-size: 0.89rem; cursor: pointer;
+      border: 1px solid transparent; transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; }
+    .btn-xs { padding: 4px 9px; font-size: 0.76rem; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--forest); color: var(--white); }
+    .btn-primary:hover { background: var(--green); }
+    .btn-secondary { background: var(--gold); color: var(--forest); }
+    .btn-secondary:hover { background: #ccb992; }
+    .btn-outline { background: var(--white); border-color: var(--border); color: var(--forest); }
+    .btn-outline:hover { background: var(--champagne); border-color: var(--gold-dark); }
+    .btn-ghost { background: transparent; color: var(--forest); }
+    .btn-ghost:hover { background: var(--green-soft); }
+    .btn-danger-outline { background: var(--white); border-color: #E6B8B8; color: var(--danger); }
+    .btn-danger-outline:hover { background: var(--danger-bg); }
+    .btn-disabled-state { opacity: 0.74; background: var(--ivory); color: var(--ink-muted); border-color: var(--border); }
+
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: var(--radius-sm);
+      border: none; background: transparent; color: inherit;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background var(--transition); flex-shrink: 0;
+    }
+    .icon-btn:hover { background: rgba(24, 60, 50, 0.09); }
+    .icon-btn svg { width: 17px; height: 17px; }
+
+    .text-link-btn {
+      background: none; border: none; padding: 0; color: var(--green);
+      font-weight: 600; cursor: pointer; text-decoration: underline;
+      text-underline-offset: 3px; font-size: 0.88rem;
+    }
+    .text-link-btn:hover { color: var(--forest); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+    }
+    .badge-forest { background: var(--green-soft); color: var(--forest); }
+    .badge-gold { background: #F5EEDB; color: #755E34; }
+    .badge-muted { background: #EFECE6; color: var(--ink-muted); font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; }
+    .badge-saved { background: #EFECE6; color: #4A524C; }
+    .badge-applied { background: var(--info-bg); color: var(--info); }
+    .badge-review { background: var(--warning-bg); color: var(--warning); }
+    .badge-interview { background: #F3EEF9; color: #5B3C88; }
+    .badge-offer { background: var(--success-bg); color: var(--success); }
+    .badge-rejected { background: var(--danger-bg); color: var(--danger); }
+
+    .prototype-pill {
+      font-size: 0.73rem; font-weight: 600; padding: 4px 10px;
+      border-radius: 999px; background: var(--champagne);
+      border: 1px solid var(--gold); color: var(--forest); white-space: nowrap;
+    }
+
+    /* Forms */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block; font-size: 0.83rem; font-weight: 600;
+      color: var(--forest); margin-bottom: 5px;
+    }
+    input[type="text"], input[type="email"], input[type="password"], input[type="tel"],
+    input[type="number"], input[type="url"], select, textarea {
+      width: 100%; padding: 9px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--white);
+      color: var(--ink); transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(49, 93, 75, 0.12);
+      outline: none;
+    }
+    textarea { resize: vertical; min-height: 86px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-row-between { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 18px; gap: 12px; flex-wrap: wrap; }
+    .checkbox-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer; }
+    .checkbox-label input { width: auto; accent-color: var(--forest); }
+    .input-with-action { position: relative; }
+    .input-with-action input { padding-right: 42px; }
+    .input-action-btn {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 30px; height: 30px; border: none; background: transparent;
+      color: var(--ink-muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .form-alert { padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.85rem; margin-bottom: 14px; }
+    .form-alert.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #F2C9C9; }
+    .form-alert.info { background: var(--champagne); color: var(--forest); border: 1px solid var(--gold); }
+    .form-alert.success { background: var(--success-bg); color: var(--success); border: 1px solid #BFE0CA; }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-champagne { background: var(--champagne); border-color: var(--gold); }
+    .card-forest { background: var(--forest); color: var(--white); border-color: var(--forest); }
+    .card-forest .serif-heading { color: var(--white); }
+    .card-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .card-title { font-family: var(--font-serif); font-size: 1.22rem; color: var(--forest); margin: 0; }
+    .card-subtitle { font-size: 0.84rem; color: var(--ink-muted); margin: 3px 0 0; }
+
+    /* =========================================================
+       PUBLIC HOMEPAGE
+    ========================================================= */
+    .home-view { background: var(--ivory); color: var(--ink); }
+    .home-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(24, 60, 50, 0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(216, 200, 167, 0.18);
+    }
+    .home-nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .home-nav-links { display: flex; align-items: center; gap: 22px; }
+    .home-nav-links a {
+      font-size: 0.88rem; font-weight: 500; color: rgba(245, 240, 229, 0.88);
+      transition: color var(--transition);
+    }
+    .home-nav-links a:hover { color: var(--gold); }
+    .home-nav-actions { display: flex; align-items: center; gap: 10px; }
+    .home-mobile-toggle { display: none; color: var(--champagne); }
+
+    .home-section { padding: 72px 24px; }
+    .home-section.champagne { background: var(--champagne); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .home-section.forest { background: var(--forest); color: var(--champagne); }
+    .home-container { max-width: 1180px; margin: 0 auto; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 42px; }
+    .section-head h2 { font-size: clamp(1.9rem, 3.2vw, 2.55rem); margin-bottom: 10px; }
+
+    /* Hero */
+    .hero-section {
+      background: var(--forest); color: var(--champagne);
+      padding: 68px 24px 80px; position: relative; overflow: hidden;
+    }
+    .hero-section::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 80% 18%, rgba(216, 200, 167, 0.14), transparent 46%);
+    }
+    .hero-grid {
+      max-width: 1180px; margin: 0 auto; position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center;
+    }
+    .hero-title {
+      font-family: var(--font-serif); font-weight: 400; color: var(--white);
+      font-size: clamp(2.3rem, 4.4vw, 3.6rem); line-height: 1.1; margin: 0 0 18px;
+    }
+    .hero-title .editorial-italic { color: var(--gold); }
+    .hero-sub { font-size: 1.04rem; color: rgba(245, 240, 229, 0.85); max-width: 520px; margin: 0 0 28px; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-preview-card {
+      background: var(--ivory); color: var(--ink);
+      border-radius: var(--radius-lg); padding: 22px;
+      border: 1px solid rgba(216, 200, 167, 0.45);
+      box-shadow: 0 20px 44px rgba(10, 28, 22, 0.34);
+    }
+    .hero-preview-top {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .preview-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .preview-kpi {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px; text-align: center;
+    }
+    .preview-kpi strong { display: block; font-family: var(--font-serif); font-size: 1.35rem; color: var(--forest); }
+    .preview-kpi span { font-size: 0.72rem; color: var(--ink-muted); }
+
+    /* Feature & Steps Grids */
+    .feature-card { display: flex; flex-direction: column; gap: 10px; }
+    .feature-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--green-soft); color: var(--forest);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .feature-icon svg { width: 20px; height: 20px; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .step-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; }
+    .step-num {
+      font-family: var(--font-serif); font-size: 1.6rem; color: var(--gold-dark);
+      line-height: 1; margin-bottom: 8px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 10px; }
+    .faq-item {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-md); overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; background: none; border: none; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-weight: 600; color: var(--forest); text-align: left; cursor: pointer;
+    }
+    .faq-q svg { width: 18px; height: 18px; transition: transform var(--transition); flex-shrink: 0; }
+    .faq-item.open .faq-q svg { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 0 20px 16px; color: var(--ink-muted); font-size: 0.92rem; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Footer */
+    .home-footer {
+      background: var(--forest-dark); color: rgba(245, 240, 229, 0.8);
+      padding: 48px 24px 24px; font-size: 0.88rem;
+    }
+    .footer-grid {
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px;
+      padding-bottom: 28px; border-bottom: 1px solid rgba(216, 200, 167, 0.16);
+    }
+    .footer-grid h4 { color: var(--gold); margin: 0 0 12px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1180px; margin: 18px auto 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 0.8rem; color: rgba(245, 240, 229, 0.6);
+    }
+
+    /* =========================================================
+       AUTH VIEW (PRESERVED EDITORIAL SPLIT)
+    ========================================================= */
+    .auth-view { min-height: 100vh; display: flex; }
+    .auth-split { display: grid; grid-template-columns: 1.05fr 0.95fr; width: 100%; min-height: 100vh; }
+    .auth-brand-panel {
+      background: var(--forest); color: var(--champagne);
+      padding: 44px 52px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    }
+    .auth-brand-panel::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 85% 15%, rgba(216, 200, 167, 0.14), transparent 45%);
+    }
+    .auth-brand-content { max-width: 480px; margin: 40px 0; position: relative; z-index: 1; }
+    .auth-hero-title {
+      font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      line-height: 1.15; margin: 0 0 18px; color: var(--white);
+    }
+    .auth-hero-title .editorial-italic { color: var(--gold); font-size: 1.12em; }
+    .auth-hero-sub { font-size: 1rem; color: rgba(245, 240, 229, 0.84); margin: 0 0 28px; }
+    .auth-highlights { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .auth-highlights li { display: flex; align-items: center; gap: 10px; font-size: 0.94rem; color: var(--champagne); }
+    .auth-highlights svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+    .auth-footnote { font-size: 0.8rem; color: rgba(245, 240, 229, 0.65); margin: 0; }
+
+    .auth-form-panel {
+      background: var(--champagne); display: flex; align-items: center; justify-content: center;
+      padding: 36px 24px;
+    }
+    .auth-card {
+      width: 100%; max-width: 430px; background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 32px 30px; box-shadow: var(--shadow-md);
+    }
+    .mobile-brand-header { display: none; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .auth-card h2 { font-size: 1.85rem; margin-bottom: 4px; }
+    .demo-banner {
+      background: var(--ivory); border: 1px solid var(--gold);
+      border-radius: var(--radius-sm); padding: 12px 14px; margin: 16px 0 18px; font-size: 0.84rem;
+    }
+    .demo-banner-head { display: flex; align-items: center; gap: 6px; color: var(--forest); margin-bottom: 4px; }
+    .demo-banner-head svg { width: 15px; height: 15px; color: var(--gold-dark); }
+    .demo-banner p { margin: 0 0 6px; color: var(--ink); }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--ink-muted); font-size: 0.8rem; }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .auth-switch-text { text-align: center; font-size: 0.88rem; color: var(--ink-muted); margin: 16px 0 0; }
+
+    /* =========================================================
+       ONBOARDING VIEW
+    ========================================================= */
+    .onboarding-view { min-height: 100vh; background: var(--champagne); padding-bottom: 48px; }
+    .onboarding-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 32px; background: var(--white); border-bottom: 1px solid var(--border);
+    }
+    .onboarding-topbar-actions { display: flex; gap: 10px; }
+    .onboarding-container { max-width: 820px; margin: 30px auto; padding: 0 20px; }
+    .onboarding-header { text-align: center; margin-bottom: 22px; }
+    .onboarding-header h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 8px; }
+
+    .stepper { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .step-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; font-size: 0.78rem; color: var(--ink-muted); }
+    .step-circle {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--white);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--ink-muted);
+    }
+    .step-item.active .step-circle { background: var(--forest); color: var(--white); border-color: var(--forest); }
+    .step-item.active { color: var(--forest); font-weight: 600; }
+    .step-item.completed .step-circle { background: var(--gold); color: var(--forest); border-color: var(--gold); }
+    .onboarding-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); gap: 12px;
+    }
+
+    /* Tags & Option Cards */
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-soft); color: var(--forest);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.81rem; font-weight: 500;
+    }
+    .tag button { background: none; border: none; color: var(--forest); cursor: pointer; padding: 0; font-size: 1rem; line-height: 1; }
+    .tag-suggestion {
+      background: var(--white); border: 1px dashed var(--gold-dark);
+      color: var(--forest); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; cursor: pointer;
+    }
+    .tag-suggestion:hover { background: var(--champagne); }
+
+    .option-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .option-card {
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 12px; cursor: pointer; background: var(--white); transition: all var(--transition);
+    }
+    .option-card:hover { border-color: var(--gold-dark); }
+    .option-card.selected { border-color: var(--forest); background: var(--green-soft); }
+    .option-card strong { display: block; color: var(--forest); margin-bottom: 2px; font-size: 0.9rem; }
+    .option-card span { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--gold-dark); border-radius: var(--radius-md);
+      background: var(--ivory); padding: 26px 18px; text-align: center;
+      cursor: pointer; transition: all var(--transition);
+    }
+    .dropzone:hover, .dropzone.dragover { background: var(--champagne); border-color: var(--forest); }
+    .dropzone svg { width: 32px; height: 32px; color: var(--green); margin: 0 auto 8px; }
+    .dropzone h4 { margin: 0 0 4px; font-family: var(--font-serif); font-size: 1.12rem; color: var(--forest); }
+    .file-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 12px; margin-top: 12px; flex-wrap: wrap;
+    }
+    .progress-bar { width: 100%; height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar-fill { height: 100%; background: var(--forest); width: 0%; transition: width 0.35s ease; }
+    .parse-stages { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+    .parse-stage { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--ink-muted); padding: 5px 9px; border-radius: var(--radius-sm); }
+    .parse-stage.active { background: var(--champagne); color: var(--forest); font-weight: 600; }
+    .parse-stage.done { color: var(--success); }
+
+    /* =========================================================
+       APP SHELL & REFINED FIXED-HEIGHT SIDEBAR
+    ========================================================= */
+    .app-shell { display: flex; min-height: 100vh; width: 100%; }
+    .sidebar {
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--forest);
+      color: var(--champagne);
+      display: flex; flex-direction: column;
+      position: fixed; inset: 0 auto 0 0;
+      z-index: 40;
+      border-right: 1px solid rgba(216, 200, 167, 0.14);
+      transition: width var(--transition), transform var(--transition);
+    }
+    .sidebar.collapsed { width: var(--sidebar-collapsed-w); }
+    .sidebar.collapsed .sidebar-label { display: none; }
+    .sidebar.collapsed .sidebar-header { justify-content: center; padding: 14px 10px; }
+    .sidebar.collapsed .sidebar-header .brand-mark { display: none; }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 9px; }
+    .sidebar.collapsed .sidebar-user { justify-content: center; padding: 8px 6px; }
+    .sidebar.collapsed .logout-btn { justify-content: center; padding: 9px; }
+
+    /* Fixed aligned header */
+    .sidebar-header {
+      height: 62px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid rgba(216, 200, 167, 0.14);
+    }
+    .sidebar-header .icon-btn { color: var(--champagne); }
+    .sidebar-header .icon-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .sidebar-toggle-mobile { display: none; }
+
+    /* Compact navigation — fits comfortably without scrolling on desktop */
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 6px;
+      display: flex; flex-direction: column; gap: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(216, 200, 167, 0.25) transparent;
+    }
+    .nav-section-title {
+      font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: rgba(216, 200, 167, 0.65); padding: 10px 10px 3px; font-weight: 700;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      color: rgba(245, 240, 229, 0.86);
+      font-size: 0.86rem; font-weight: 500;
+      border: none; background: transparent;
+      text-align: left; cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-item svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.08); color: var(--white); }
+    .nav-item.active { background: var(--green); color: var(--white); }
+    .nav-badge {
+      margin-left: auto; background: var(--gold); color: var(--forest);
+      font-size: 0.7rem; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    }
+
+    /* Unified bottom user card & compact Logout */
+    .sidebar-footer {
+      flex-shrink: 0;
+      padding: 10px;
+      border-top: 1px solid rgba(216, 200, 167, 0.14);
+      background: var(--forest-dark);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .sidebar-user {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(216, 200, 167, 0.16);
+      width: 100%;
+    }
+    .avatar-circle {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--gold); color: var(--forest);
+      font-weight: 700; font-size: 0.78rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sidebar-user-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .sidebar-user-meta strong { font-size: 0.83rem; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+    .sidebar-user-meta span { font-size: 0.72rem; color: rgba(245, 240, 229, 0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+    .logout-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid rgba(216, 200, 167, 0.24);
+      color: var(--champagne);
+      font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: all var(--transition);
+    }
+    .logout-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .logout-btn:hover { background: rgba(155, 44, 44, 0.28); border-color: #E6A0A0; color: #FFFFFF; }
+
+    .workspace {
+      flex: 1; margin-left: var(--sidebar-w);
+      min-width: 0; display: flex; flex-direction: column;
+      transition: margin-left var(--transition);
+    }
+    .sidebar.collapsed + .workspace { margin-left: var(--sidebar-collapsed-w); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 25;
+      background: rgba(250, 248, 243, 0.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 26px; min-height: 62px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .page-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; color: var(--forest); margin: 0; line-height: 1.15; }
+    .page-subtitle { margin: 1px 0 0; font-size: 0.8rem; color: var(--ink-muted); }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .mobile-only { display: none; }
+
+    .main-content { padding: 22px 26px 48px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-asym { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .stat-card { display: flex; flex-direction: column; gap: 5px; }
+    .stat-label { font-size: 0.8rem; color: var(--ink-muted); font-weight: 500; }
+    .stat-value { font-family: var(--font-serif); font-size: 1.95rem; color: var(--forest); line-height: 1.1; }
+    .stat-meta { font-size: 0.77rem; color: var(--green); }
+
+    /* Job Cards */
+    .job-card { display: flex; flex-direction: column; gap: 10px; transition: transform var(--transition), box-shadow var(--transition); }
+    .job-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .job-title { font-family: var(--font-serif); font-size: 1.15rem; color: var(--forest); margin: 0; }
+    .job-company { font-size: 0.85rem; font-weight: 600; color: var(--green); }
+    .job-meta { display: flex; flex-wrap: wrap; gap: 9px; font-size: 0.79rem; color: var(--ink-muted); }
+    .job-meta span { display: inline-flex; align-items: center; gap: 4px; }
+    .job-meta svg { width: 13px; height: 13px; }
+    .filter-bar { display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 660px; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.87rem; }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); font-weight: 700; background: var(--ivory); }
+    tbody tr:hover { background: var(--ivory); }
+
+    /* Resume Builder & Reorder */
+    .toggle-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; cursor: pointer; color: var(--ink-muted); }
+    .toggle-switch input { width: auto; accent-color: var(--forest); }
+    .resume-entry { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 13px; background: var(--ivory); margin-bottom: 8px; }
+    .section-order-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 8px 12px; border: 1px solid var(--border);
+      border-radius: var(--radius-sm); background: var(--white); margin-bottom: 8px;
+    }
+    .resume-paper {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 28px; box-shadow: var(--shadow-sm);
+      color: var(--ink); font-size: 0.88rem; line-height: 1.5;
+    }
+    .resume-paper h3 { font-family: var(--font-serif); font-size: 1.55rem; margin: 0 0 2px; color: var(--forest); }
+    .resume-paper.modern .rp-header { border-left: 4px solid var(--forest); padding-left: 14px; }
+    .resume-paper.executive .rp-header { text-align: center; border-bottom: 2px solid var(--gold); padding-bottom: 12px; }
+    .rp-section { margin-top: 14px; }
+    .rp-section h4 {
+      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--forest); border-bottom: 1px solid var(--border);
+      padding-bottom: 3px; margin: 0 0 7px;
+    }
+
+    /* Profile Tabs */
+    .tabs-bar { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 16px; }
+    .tab-btn {
+      background: var(--white); border: 1px solid var(--border); color: var(--ink-muted);
+      padding: 7px 14px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--forest); border-color: var(--forest); color: var(--white); }
+
+    /* Score Ring */
+    .score-ring {
+      width: 104px; height: 104px; border-radius: 50%;
+      background: conic-gradient(var(--forest) var(--pct, 78%), var(--border) 0);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .score-ring-inner {
+      width: 80px; height: 80px; border-radius: 50%; background: var(--white);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .score-ring-inner strong { font-family: var(--font-serif); font-size: 1.55rem; color: var(--forest); line-height: 1; }
+    .score-ring-inner span { font-size: 0.66rem; color: var(--ink-muted); }
+
+    .empty-state { text-align: center; padding: 34px 18px; color: var(--ink-muted); }
+    .empty-state svg { width: 32px; height: 32px; margin: 0 auto 8px; color: var(--gold-dark); }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(16, 42, 35, 0.52);
+      display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 80;
+    }
+    .modal-card {
+      width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto;
+      background: var(--white); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-md);
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-header h3 { font-size: 1.38rem; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 90; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast {
+      background: var(--forest); color: var(--white); padding: 11px 15px; border-radius: var(--radius-sm);
+      font-size: 0.85rem; box-shadow: var(--shadow-md); border-left: 4px solid var(--gold);
+      animation: slideIn 0.22s ease;
+    }
+    .toast.error { background: var(--danger); border-left-color: #FECACA; }
+    .toast.success { background: var(--forest); border-left-color: #7AD19D; }
+    @keyframes slideIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .sidebar-backdrop { position: fixed; inset: 0; background: rgba(16, 42, 35, 0.45); z-index: 35; }
+
+    /* View Transition Fade */
+    .view-fade { animation: viewFade 0.22s ease; }
+    @keyframes viewFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-asym { grid-template-columns: 1fr; }
+      .filter-bar { grid-template-columns: 1fr 1fr; }
+      .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .home-nav-links { display: none; }
+      .home-mobile-toggle { display: inline-flex; }
+      .home-nav-links.open {
+        display: flex; flex-direction: column; align-items: flex-start;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--forest-dark); padding: 16px 24px; gap: 14px;
+        border-bottom: 1px solid rgba(216, 200, 167, 0.2);
+      }
+      .auth-split { grid-template-columns: 1fr; }
+      .auth-brand-panel { display: none; }
+      .mobile-brand-header { display: flex; }
+      .sidebar { transform: translateX(-100%); width: var(--sidebar-w); }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .sidebar-toggle-desktop { display: none; }
+      .sidebar-toggle-mobile { display: inline-flex; }
+      .workspace { margin-left: 0 !important; }
+      .mobile-only { display: inline-flex; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .option-cards { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-4, .grid-3, .form-grid, .filter-bar, .steps-grid, .footer-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 10px 14px; }
+      .main-content { padding: 16px 14px 40px; }
+      .onboarding-topbar { padding: 12px 16px; }
+      .step-item span { display: none; }
+      .hide-xs, .prototype-pill { display: none; }
+      .home-section { padding: 52px 18px; }
+    }
+
+    @media print {
+      .sidebar, .topbar, .no-print, .toast-container, .modal-overlay, .home-nav, .home-footer { display: none !important; }
+      .workspace { margin-left: 0 !important; }
+      .main-content { padding: 0 !important; max-width: none !important; }
+      body { background: #fff !important; }
+      .resume-paper, .print-area { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Premium Loading Screen -->
+  <div id="preloader" class="preloader" aria-label="Loading HIREME">
+    <div class="preloader-mark">
+      <span class="brand-monogram">H</span>
+      <span class="brand-wordmark" style="font-size:1.55rem;">HIREME</span>
+    </div>
+    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    <div class="preloader-caption">Preparing your career atelier</div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="serif-heading"></h3>
+        <button id="modal-close" class="icon-btn" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 0: PUBLIC HOMEPAGE (DEFAULT ENTRY POINT)
+  ========================================================== -->
+  <div id="home-view" class="home-view hidden">
+    <header class="home-nav">
+      <div class="home-nav-inner">
+        <a href="#home-top" class="brand-mark">
+          <span class="brand-monogram">H</span>
+          <span class="brand-wordmark">HIREME</span>
+        </a>
+        <nav id="home-nav-links" class="home-nav-links" aria-label="Public Navigation">
+          <a href="#home-top">Home</a>
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#faqs">FAQs</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="home-nav-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="home-login-btn" style="background:transparent;color:#F5F0E5;border-color:rgba(216,200,167,0.45);">Login</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="home-getstarted-btn">Get Started</button>
+          <button type="button" class="icon-btn home-mobile-toggle" id="home-menu-toggle" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home-top" class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <p class="accent-eyebrow">Modern Career Atelier</p>
+          <h1 class="hero-title">
+            Elevate every application with <span class="editorial-italic">quiet precision</span>.
+          </h1>
+          <p class="hero-sub">
+            HIREME brings your resume builder, ATS keyword optimizer, curated job discovery, application tracker, and interview prep into one calm, refined workspace.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-secondary" id="hero-explore-btn"><i data-lucide="briefcase"></i> Explore Jobs</button>
+            <button type="button" class="btn btn-outline" id="hero-start-btn" style="background:transparent;color:#fff;border-color:rgba(216,200,167,0.5);">Get Started <i data-lucide="arrow-right"></i></button>
+          </div>
+          <p class="small-text" style="margin-top:16px; color:rgba(245,240,229,0.68);">Frontend Internship Prototype &bull; Explore with demo login <code>demo@hireme.app</code></p>
+        </div>
+
+        <div class="hero-preview-card" aria-label="HIREME Workspace Preview">
+          <div class="hero-preview-top">
+            <div class="brand-mark"><span class="brand-monogram dark" style="width:28px;height:28px;font-size:1rem;">H</span><span class="brand-wordmark dark" style="font-size:0.95rem;">HIREME</span></div>
+            <span class="badge badge-forest">Workspace Preview</span>
+          </div>
+          <div class="preview-kpi-row">
+            <div class="preview-kpi"><strong>92%</strong><span>Profile</span></div>
+            <div class="preview-kpi"><strong>15</strong><span>Demo Roles</span></div>
+            <div class="preview-kpi"><strong>3</strong><span>Templates</span></div>
+          </div>
+          <div class="resume-entry" style="background:var(--white); margin-bottom:8px;">
+            <div class="flex-between">
+              <div><strong style="color:var(--forest); font-size:0.9rem;">Senior Product Designer</strong><div class="small-text muted-text">Alder &amp; Co. &bull; Hybrid</div></div>
+              <span class="badge badge-interview">Interview</span>
+            </div>
+          </div>
+          <div class="resume-entry" style="background:var(--white); margin-bottom:0;">
+            <div class="flex-between">
+              <div><strong style="color:var(--forest); font-size:0.9rem;">Frontend Developer</strong><div class="small-text muted-text">Kaveri Labs &bull; Remote</div></div>
+              <span class="badge badge-applied">Applied</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="home-section">
+      <div class="home-container grid-2" style="align-items:center;">
+        <div>
+          <p class="accent-eyebrow dark">About HIREME</p>
+          <h2 class="serif-heading" style="font-size:clamp(1.85rem,3vw,2.45rem); margin-bottom:14px;">
+            Designed for clarity in a <span class="editorial-italic">noisy job market</span>
+          </h2>
+          <p class="muted-text" style="margin-top:0;">
+            Job hunting often means juggling scattered spreadsheets, generic resume templates, and half-finished cover letters. HIREME unifies every workflow into a single, thoughtfully structured platform built for students, freshers, career switchers, and experienced professionals.
+          </p>
+          <p class="muted-text">
+            Whether you are preparing your first internship application or targeting a senior engineering or design role, HIREME helps you stay organized and intentional.
+          </p>
+        </div>
+        <div class="card card-champagne">
+          <div class="grid-2" style="gap:14px;">
+            <div><strong style="color:var(--forest); font-family:var(--font-serif); font-size:1.5rem;">15+</strong><div class="small-text muted-text">Diverse demo roles across tech &amp; design</div></div>
+            <div><strong style="color:var(--forest); font-family:var(--font-serif); font-size:1.5rem;">3</strong><div class="small-text muted-text">Print-ready editorial resume templates</div></div>
+            <div><strong style="color:var(--forest); font-family:var(--font-serif); font-size:1.5rem;">100%</strong><div class="small-text muted-text">Browser-local demo data privacy</div></div>
+            <div><strong style="color:var(--forest); font-family:var(--font-serif); font-size:1.5rem;">5 Steps</strong><div class="small-text muted-text">Guided onboarding workflow</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="home-section champagne">
+      <div class="home-container">
+        <div class="section-head">
+          <p class="accent-eyebrow dark">Features</p>
+          <h2 class="serif-heading">Everything your job search deserves</h2>
+          <p class="muted-text">Seven cohesive tools designed to feel calm, responsive, and effortless.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card feature-card"><div class="feature-icon"><i data-lucide="file-pen-line"></i></div><h3 class="card-title">Resume Builder</h3><p class="small-text muted-text">Create or upload resumes, choose editorial templates, reorder sections, and print straight to PDF.</p></article>
+          <article class="card feature-card"><div class="feature-icon"><i data-lucide="scan-search"></i></div><h3 class="card-title">Resume Optimizer</h3><p class="small-text muted-text">Compare your skills against target roles with simulated ATS match scores and missing keyword prompts.</p></article>
+          <article class="card feature-card"><div class="feature-icon"><i data-lucide="briefcase"></i></div><h3 class="card-title">Job Discovery</h3><p class="small-text muted-text">Search and filter 15 curated sample roles across engineering, design, data, cloud, and security.</p></article>
+          <article class="card feature-card"><div class="feature-icon"><i data-lucide="clipboard-list"></i></div><h3 class="card-title">Application Tracker</h3><p class="small-text muted-text">Manage every stage from Saved to Offer in one structured pipeline saved in your browser.</p></article>
+          <article class="card feature-card"><div class="feature-icon"><i data-lucide="scroll-text"></i></div><h3 class="card-title">Cover Letter Generator</h3><p class="small-text muted-text">Draft role-specific cover letters from your profile details, then edit, copy, or print.</p></article>
+          <article class="card feature-card"><div class="feature-icon"><i data-lucide="message-square-quote"></i></div><h3 class="card-title">AI Interview Coach</h3><p class="small-text muted-text">Practice role-based behavioral and technical questions with structured guidance and simulated feedback.</p></article>
+          <article class="card feature-card"><div class="feature-icon"><i data-lucide="mail-plus"></i></div><h3 class="card-title">Recruiter Outreach</h3><p class="small-text muted-text">Craft polished warm introductions, follow-ups, and thank-you notes ready to copy in one click.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="home-section">
+      <div class="home-container">
+        <div class="section-head">
+          <p class="accent-eyebrow dark">How It Works</p>
+          <h2 class="serif-heading">Five calm steps from setup to offer</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card"><div class="step-num">01</div><h4 class="serif-heading" style="margin-bottom:6px;">Create your account</h4><p class="small-text muted-text">Sign in with the demo credentials to enter your personal workspace.</p></div>
+          <div class="step-card"><div class="step-num">02</div><h4 class="serif-heading" style="margin-bottom:6px;">Upload your resume</h4><p class="small-text muted-text">Drag and drop PDF, DOCX, or TXT to trigger simulated multi-stage extraction.</p></div>
+          <div class="step-card"><div class="step-num">03</div><h4 class="serif-heading" style="margin-bottom:6px;">Build your profile</h4><p class="small-text muted-text">Refine personal details, skills, experience, and preferences in one hub.</p></div>
+          <div class="step-card"><div class="step-num">04</div><h4 class="serif-heading" style="margin-bottom:6px;">Discover roles</h4><p class="small-text muted-text">Filter demo listings by skill, location, type, and work arrangement.</p></div>
+          <div class="step-card"><div class="step-num">05</div><h4 class="serif-heading" style="margin-bottom:6px;">Track applications</h4><p class="small-text muted-text">Update statuses, draft outreach, and prepare for interviews seamlessly.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why HIREME -->
+    <section class="home-section forest">
+      <div class="home-container">
+        <div class="section-head" style="margin-bottom:36px;">
+          <p class="accent-eyebrow">Why HIREME</p>
+          <h2 class="serif-heading" style="color:var(--white);">Built with restraint and purpose</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card" style="background:rgba(255,255,255,0.06); border-color:rgba(216,200,167,0.2); color:var(--champagne);">
+            <h3 class="serif-heading" style="color:var(--gold); margin-bottom:6px;">Single-Workspace Calm</h3>
+            <p class="small-text" style="margin:0; color:rgba(245,240,229,0.82);">No cluttered dashboards or distracting neon gradients—just clear hierarchy and focused tools.</p>
+          </div>
+          <div class="card" style="background:rgba(255,255,255,0.06); border-color:rgba(216,200,167,0.2); color:var(--champagne);">
+            <h3 class="serif-heading" style="color:var(--gold); margin-bottom:6px;">Instant Browser Demo</h3>
+            <p class="small-text" style="margin:0; color:rgba(245,240,229,0.82);">Runs directly from a single HTML file with localStorage persistence and zero setup friction.</p>
+          </div>
+          <div class="card" style="background:rgba(255,255,255,0.06); border-color:rgba(216,200,167,0.2); color:var(--champagne);">
+            <h3 class="serif-heading" style="color:var(--gold); margin-bottom:6px;">Transparent Prototype</h3>
+            <p class="small-text" style="margin:0; color:rgba(245,240,229,0.82);">Clearly labels simulated AI features, demo job data, and backend-pending authentication.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faqs" class="home-section champagne">
+      <div class="home-container">
+        <div class="section-head">
+          <p class="accent-eyebrow dark">FAQs</p>
+          <h2 class="serif-heading">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">How do I try HIREME right now?<i data-lucide="chevron-down"></i></button>
+            <div class="faq-a">Click <strong>Login</strong> or <strong>Get Started</strong> and use the demo credentials: <code>demo@hireme.app</code> and <code>HireMe@123</code>.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">Are my resume files or job applications sent to a server?<i data-lucide="chevron-down"></i></button>
+            <div class="faq-a">No. This is a frontend-only prototype. All state, preferences, uploaded resume metadata, and application records stay locally in your browser's <code>localStorage</code>.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">Is the AI resume parsing and ATS scoring real?<i data-lucide="chevron-down"></i></button>
+            <div class="faq-a">The parsing stages, ATS match score, cover letter generator, and interview feedback are clearly labelled frontend simulations demonstrating the full user workflow.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">Can I export my resume as a PDF?<i data-lucide="chevron-down"></i></button>
+            <div class="faq-a">Yes. Open <strong>Resume Builder</strong>, choose a template, and click <strong>Print / Save PDF</strong> to export using your browser's print dialog.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="home-section">
+      <div class="home-container" style="max-width:720px;">
+        <div class="section-head" style="margin-bottom:28px;">
+          <p class="accent-eyebrow dark">Contact</p>
+          <h2 class="serif-heading">Get in touch</h2>
+          <p class="muted-text">Demo contact form — submissions are validated locally and not emailed.</p>
+        </div>
+        <div class="card">
+          <form id="contact-form" novalidate>
+            <div id="contact-alert" class="form-alert hidden"></div>
+            <div class="form-grid">
+              <div class="form-group"><label for="ct-name">Name *</label><input id="ct-name" type="text" placeholder="Your full name" required /></div>
+              <div class="form-group"><label for="ct-email">Email *</label><input id="ct-email" type="email" placeholder="you@example.com" required /></div>
+            </div>
+            <div class="form-group"><label for="ct-subject">Subject *</label><input id="ct-subject" type="text" placeholder="How can we help?" required /></div>
+            <div class="form-group"><label for="ct-msg">Message *</label><textarea id="ct-msg" rows="4" placeholder="Write your message..." required></textarea></div>
+            <button type="submit" class="btn btn-primary">Send Message (Demo) <i data-lucide="send"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark" style="margin-bottom:12px;">
+            <span class="brand-monogram">H</span>
+            <span class="brand-wordmark">HIREME</span>
+          </div>
+          <p style="margin:0; max-width:300px; font-size:0.84rem; color:rgba(245,240,229,0.72);">A refined career management and job application prototype crafted in Forest Green × Champagne.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home-top">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#home-top" id="footer-login-link">Demo Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li>hello@hireme.app (demo)</li>
+            <li>Bengaluru &bull; Pune &bull; Remote</li>
+            <li class="flex-row" style="margin-top:6px;">
+              <a href="#contact" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px;"></i></a>
+              <a href="#contact" aria-label="GitHub"><i data-lucide="github" style="width:16px;height:16px;"></i></a>
+              <a href="#contact" aria-label="Mail"><i data-lucide="mail" style="width:16px;height:16px;"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 HIREME. Frontend Internship Prototype.</span>
+        <span>All job listings and AI workflows are simulated demo data.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: AUTHENTICATION (PRESERVED DESIGN)
+  ========================================================== -->
+  <section id="auth-view" class="auth-view hidden">
+    <div class="auth-split">
+      <aside class="auth-brand-panel">
+        <div class="flex-between">
+          <div class="brand-mark">
+            <span class="brand-monogram">H</span>
+            <span class="brand-wordmark">HIREME</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="auth-back-home-btn" style="background:transparent;color:var(--champagne);border-color:rgba(216,200,167,0.38);"><i data-lucide="arrow-left"></i> Home</button>
+        </div>
+        <div class="auth-brand-content">
+          <p class="accent-eyebrow">Career Atelier</p>
+          <h1 class="auth-hero-title">
+            Shape your next chapter with <span class="editorial-italic">quiet precision</span>.
+          </h1>
+          <p class="auth-hero-sub">
+            Organize your resume, discover curated roles, tailor every application, and prepare for interviews in one calm, focused workspace.
+          </p>
+          <ul class="auth-highlights">
+            <li><i data-lucide="check-circle-2"></i> Structured resume parsing &amp; review</li>
+            <li><i data-lucide="check-circle-2"></i> Live ATS keyword comparison preview</li>
+            <li><i data-lucide="check-circle-2"></i> End-to-end application tracking</li>
+          </ul>
+        </div>
+        <p class="auth-footnote">
+          Frontend Internship Prototype &bull; All demo data is stored locally in your browser.
+        </p>
+      </aside>
+
+      <main class="auth-form-panel">
+        <div class="auth-card">
+          <div class="mobile-brand-header">
+            <div class="brand-mark">
+              <span class="brand-monogram dark">H</span>
+              <span class="brand-wordmark dark">HIREME</span>
+            </div>
+            <button type="button" class="text-link-btn" id="auth-back-home-mobile">Back to Home</button>
+          </div>
+          <h2 class="serif-heading">Welcome back</h2>
+          <p class="muted-text">Sign in to continue to your career workspace.</p>
+
+          <div class="demo-banner" role="note">
+            <div class="demo-banner-head">
+              <i data-lucide="sparkles"></i>
+              <strong>Demo Access Credentials</strong>
+            </div>
+            <p>Email: <code>demo@hireme.app</code> &bull; Password: <code>HireMe@123</code></p>
+            <button type="button" id="fill-demo-btn" class="text-link-btn">Auto-fill demo credentials</button>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div id="login-error" class="form-alert error hidden" role="alert"></div>
+
+            <div class="form-group">
+              <label for="login-email">Email address</label>
+              <input type="email" id="login-email" name="email" placeholder="demo@hireme.app" autocomplete="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="input-with-action">
+                <input type="password" id="login-password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" id="toggle-password-btn" class="input-action-btn" aria-label="Show password">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row-between">
+              <label class="checkbox-label">
+                <input type="checkbox" id="remember-me" checked />
+                <span>Remember me</span>
+              </label>
+              <button type="button" id="forgot-password-btn" class="text-link-btn">Forgot password?</button>
+            </div>
+
+            <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">
+              Sign in <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="divider"><span>or</span></div>
+
+          <button type="button" id="google-auth-btn" class="btn btn-outline btn-block btn-disabled-state" aria-disabled="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Continue with Google <span class="badge-muted">Backend pending</span>
+          </button>
+
+          <p class="auth-switch-text">
+            New to HIREME?
+            <button type="button" id="create-account-btn" class="text-link-btn">Create your account</button>
+          </p>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: MULTI-STEP ONBOARDING
+  ========================================================== -->
+  <section id="onboarding-view" class="onboarding-view hidden">
+    <header class="onboarding-topbar">
+      <div class="brand-mark dark">
+        <span class="brand-monogram dark">H</span>
+        <span class="brand-wordmark dark">HIREME</span>
+      </div>
+      <div class="onboarding-topbar-actions">
+        <button type="button" id="skip-onboarding-btn" class="btn btn-ghost btn-sm">Skip to Dashboard</button>
+        <button type="button" id="onboarding-logout-btn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </header>
+
+    <div class="onboarding-container">
+      <div class="onboarding-header">
+        <p class="accent-eyebrow dark">Profile Setup</p>
+        <h1 class="serif-heading">Let&rsquo;s tailor your <span class="editorial-italic">career compass</span></h1>
+        <p class="muted-text">Complete these five quick steps to personalize recommendations, resume reviews, and outreach.</p>
+      </div>
+
+      <ol id="onboarding-stepper" class="stepper" aria-label="Onboarding steps"></ol>
+
+      <div class="card">
+        <div id="onboarding-step-content"></div>
+        <div class="onboarding-footer">
+          <button type="button" id="onboard-prev-btn" class="btn btn-outline"><i data-lucide="arrow-left"></i> Previous</button>
+          <span id="onboard-step-label" class="muted-text small-text">Step 1 of 5</span>
+          <button type="button" id="onboard-next-btn" class="btn btn-primary">Next <i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: MAIN APPLICATION SHELL
+  ========================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <a href="#overview" class="brand-mark" data-route="overview">
+          <span class="brand-monogram">H</span>
+          <span class="brand-wordmark sidebar-label">HIREME</span>
+        </a>
+        <button type="button" id="sidebar-collapse-btn" class="icon-btn sidebar-toggle-desktop" aria-label="Collapse sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+        <button type="button" id="sidebar-close-mobile" class="icon-btn sidebar-toggle-mobile" aria-label="Close navigation">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a href="#overview" class="nav-item active" data-route="overview">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-label">Overview</span>
+        </a>
+        <a href="#jobs" class="nav-item" data-route="jobs">
+          <i data-lucide="briefcase"></i>
+          <span class="sidebar-label">Find Jobs</span>
+        </a>
+        <a href="#applications" class="nav-item" data-route="applications">
+          <i data-lucide="clipboard-list"></i>
+          <span class="sidebar-label">My Applications</span>
+          <span class="nav-badge sidebar-label" id="nav-apps-count">0</span>
+        </a>
+
+        <div class="nav-section-title sidebar-label">Documents</div>
+        <a href="#resume-builder" class="nav-item" data-route="resume-builder">
+          <i data-lucide="file-pen-line"></i>
+          <span class="sidebar-label">Resume Builder</span>
+        </a>
+        <a href="#resume-optimizer" class="nav-item" data-route="resume-optimizer">
+          <i data-lucide="scan-search"></i>
+          <span class="sidebar-label">Resume Optimizer</span>
+        </a>
+        <a href="#cover-letters" class="nav-item" data-route="cover-letters">
+          <i data-lucide="scroll-text"></i>
+          <span class="sidebar-label">Cover Letters</span>
+        </a>
+
+        <div class="nav-section-title sidebar-label">Preparation</div>
+        <a href="#interview-coach" class="nav-item" data-route="interview-coach">
+          <i data-lucide="message-square-quote"></i>
+          <span class="sidebar-label">AI Interview Coach</span>
+        </a>
+        <a href="#outreach" class="nav-item" data-route="outreach">
+          <i data-lucide="mail-plus"></i>
+          <span class="sidebar-label">Recruiter Outreach</span>
+        </a>
+
+        <div class="nav-section-title sidebar-label">Account</div>
+        <a href="#profile" class="nav-item" data-route="profile">
+          <i data-lucide="user-circle"></i>
+          <span class="sidebar-label">My Profile</span>
+        </a>
+        <a href="#settings" class="nav-item" data-route="settings">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar-circle" id="sidebar-avatar">AR</div>
+          <div class="sidebar-user-meta sidebar-label">
+            <strong id="sidebar-user-name">Aarav Rao</strong>
+            <span id="sidebar-user-role">Product Designer</span>
+          </div>
+        </div>
+        <button type="button" id="sidebar-logout-btn" class="logout-btn" aria-label="Logout">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-label">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">Your career workspace at a glance</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="prototype-pill" title="All data is simulated and stored in localStorage">Demo Data</span>
+          <button type="button" class="btn btn-outline btn-sm" id="topbar-upload-btn">
+            <i data-lucide="upload"></i>
+            <span class="hide-xs">Upload Resume</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       HIREME — COMPLETE SINGLE-FILE APPLICATION LOGIC
+    ========================================================= */
+    const STORAGE_KEY = "hireme_demo_state_v1";
+    const DEMO_EMAIL = "demo@hireme.app";
+    const DEMO_PASSWORD = "HireMe@123";
+
+    /* 15 Realistic Demo Job Listings */
+    const SAMPLE_JOBS = [
+      { id: "job-1", title: "Frontend Developer", company: "Kaveri Labs", location: "Bengaluru, India", arrangement: "Hybrid", type: "Full-time", experience: "1-3 years", salary: "₹10L – ₹16L", skills: ["HTML/CSS", "JavaScript", "React", "Accessibility", "Git"], description: "Build responsive, accessible web interfaces and reusable UI components for our SaaS analytics product." },
+      { id: "job-2", title: "Backend Developer", company: "Deccan Cloud", location: "Pune, India", arrangement: "Hybrid", type: "Full-time", experience: "2-4 years", salary: "₹14L – ₹22L", skills: ["Node.js", "PostgreSQL", "REST APIs", "Redis", "Docker"], description: "Design and scale reliable microservices, optimize relational database queries, and maintain clean API contracts." },
+      { id: "job-3", title: "Full Stack Developer", company: "Arjun Systems", location: "Remote", arrangement: "Remote", type: "Full-time", experience: "2-5 years", salary: "₹16L – ₹25L", skills: ["JavaScript", "TypeScript", "Node.js", "SQL", "Git"], description: "Own features end-to-end across our customer dashboard, REST APIs, and automated testing pipelines." },
+      { id: "job-4", title: "UI/UX Designer", company: "Saffron Studio", location: "Mumbai, India", arrangement: "Hybrid", type: "Full-time", experience: "1-3 years", salary: "₹9L – ₹15L", skills: ["Figma", "Wireframing", "Prototyping", "User Research", "Visual Design"], description: "Craft intuitive mobile and web experiences through wireframes, interactive prototypes, and usability testing." },
+      { id: "job-5", title: "Product Designer", company: "Alder & Co.", location: "Bengaluru, India", arrangement: "Hybrid", type: "Full-time", experience: "3-5 years", salary: "₹18L – ₹28L", skills: ["Figma", "Design Systems", "User Research", "Prototyping", "Accessibility"], description: "Lead end-to-end product design for our B2B workflow suite and evolve our shared design system." },
+      { id: "job-6", title: "Data Analyst", company: "Meridian Retail", location: "Gurugram, India", arrangement: "On-site", type: "Full-time", experience: "1-3 years", salary: "₹8L – ₹13L", skills: ["SQL", "Excel", "Power BI", "Data Visualization", "Python"], description: "Analyze customer retention, merchandising trends, and funnel conversion to deliver executive dashboards." },
+      { id: "job-7", title: "Data Scientist", company: "Banyan FinTech", location: "Bengaluru, India", arrangement: "Hybrid", type: "Full-time", experience: "3-5 years", salary: "₹20L – ₹32L", skills: ["Python", "Machine Learning", "SQL", "Statistics", "Pandas"], description: "Develop credit-risk and churn prediction models using historical transaction data and experimentation." },
+      { id: "job-8", title: "Python Developer", company: "Indus Automation", location: "Remote", arrangement: "Remote", type: "Full-time", experience: "1-3 years", salary: "₹11L – ₹17L", skills: ["Python", "Django", "FastAPI", "PostgreSQL", "Git"], description: "Build backend data pipelines, internal workflow APIs, and scheduled automation services in Python." },
+      { id: "job-9", title: "Java Developer", company: "Horizon Banking", location: "Hyderabad, India", arrangement: "Hybrid", type: "Full-time", experience: "2-5 years", salary: "₹14L – ₹23L", skills: ["Java", "Spring Boot", "SQL", "Microservices", "REST APIs"], description: "Develop secure, high-throughput banking services using Java, Spring Boot, and distributed messaging." },
+      { id: "job-10", title: "Software Engineer", company: "Northstar Pay", location: "Bengaluru, India", arrangement: "Hybrid", type: "Full-time", experience: "Fresher", salary: "₹9L – ₹14L", skills: ["Data Structures", "Algorithms", "JavaScript", "Python", "Git"], description: "Join our core platform squad to build reliable payment tools alongside experienced mentors." },
+      { id: "job-11", title: "Mobile App Developer", company: "Orbit Health", location: "Pune, India", arrangement: "Remote", type: "Full-time", experience: "1-3 years", salary: "₹12L – ₹19L", skills: ["Flutter", "Dart", "REST APIs", "State Management", "Git"], description: "Ship smooth, accessible Android and iOS health-tracking features with offline-first support." },
+      { id: "job-12", title: "DevOps Engineer", company: "CloudPeak Tech", location: "Remote", arrangement: "Remote", type: "Full-time", experience: "2-5 years", salary: "₹16L – ₹26L", skills: ["Docker", "Kubernetes", "CI/CD", "AWS", "Linux"], description: "Automate cloud infrastructure, container orchestration, and observability across production clusters." },
+      { id: "job-13", title: "QA Engineer", company: "Veritas Software", location: "Chennai, India", arrangement: "Hybrid", type: "Full-time", experience: "1-3 years", salary: "₹7L – ₹12L", skills: ["Manual Testing", "Selenium", "API Testing", "Postman", "Jira"], description: "Ensure release quality through automated regression suites, exploratory testing, and clear bug reporting." },
+      { id: "job-14", title: "Cybersecurity Analyst", company: "ShieldNet India", location: "Mumbai, India", arrangement: "On-site", type: "Full-time", experience: "2-4 years", salary: "₹13L – ₹21L", skills: ["SIEM", "Network Security", "Threat Analysis", "Linux", "OWASP"], description: "Monitor security telemetry, triage incidents, and partner with engineering on vulnerability remediation." },
+      { id: "job-15", title: "AI/ML Engineer", company: "Veda AI Labs", location: "Bengaluru, India", arrangement: "Hybrid", type: "Full-time", experience: "2-5 years", salary: "₹22L – ₹36L", skills: ["Python", "PyTorch", "NLP", "Machine Learning", "MLOps"], description: "Train, evaluate, and deploy production ML models and retrieval pipelines with measurable latency targets." }
+    ];
+
+    const INTERVIEW_QUESTIONS = {
+      "Product Designer": [
+        { cat: "Behavioral", q: "Tell me about a time you disagreed with a product manager or engineer on a UX decision. How did you resolve it?", sample: "Frame the situation neutrally, align around shared user goals and data, and describe the outcome and lesson." },
+        { cat: "Portfolio & Craft", q: "Walk me through a project where you simplified a complex workflow.", sample: "Start with user pain and baseline metric, explain trade-offs explored, show friction removed, and share the impact." },
+        { cat: "Technical", q: "How do you balance design system consistency with innovation for a new feature?", sample: "Explain your threshold for reusing tokens/components versus proposing a new documented pattern." }
+      ],
+      "Frontend Engineer": [
+        { cat: "Technical", q: "How do you approach building an accessible, keyboard-navigable modal or dropdown?", sample: "Mention semantic roles, focus trapping, Escape-key handling, returning focus on close, and visible focus rings." },
+        { cat: "Behavioral", q: "Describe a performance bottleneck you diagnosed and fixed.", sample: "Reference DevTools/Lighthouse metrics, root cause, the targeted fix, and before/after results." },
+        { cat: "System Design", q: "How would you structure CSS for a large multi-page web app without a framework?", sample: "Discuss CSS custom properties, base/layout/component layers, predictable naming, and responsive media queries." }
+      ],
+      "Product Manager": [
+        { cat: "Product Sense", q: "How would you prioritize three competing roadmap initiatives with limited engineering capacity?", sample: "Anchor on company objectives, evaluate reach/impact/confidence/effort, and explain transparent trade-offs." },
+        { cat: "Behavioral", q: "Tell me about a launch that did not hit its target metric.", sample: "Own the outcome, share the hypothesis tested, explain user feedback, and highlight what you changed next." }
+      ]
+    };
+
+    const ALL_RESUME_SECTIONS = [
+      { key: "summary", label: "Professional Summary" },
+      { key: "skills", label: "Skills" },
+      { key: "experience", label: "Work Experience" },
+      { key: "internships", label: "Internships" },
+      { key: "projects", label: "Projects" },
+      { key: "education", label: "Education" },
+      { key: "certifications", label: "Certifications" },
+      { key: "achievements", label: "Achievements" },
+      { key: "languages", label: "Languages" }
+    ];
+
+    function createDefaultState() {
+      return {
+        isAuthenticated: false,
+        showAuth: false,
+        onboardingCompleted: false,
+        onboardingStep: 1,
+        activeRoute: "overview",
+        sidebarCollapsed: false,
+        profileTab: "personal",
+        resumeUploaded: { name: "", size: 0, type: "", uploadedAt: "", parsed: false },
+        personal: {
+          fullName: "Aarav Rao",
+          email: "demo@hireme.app",
+          phone: "+91 98765 43210",
+          city: "Bengaluru, India",
+          headline: "Product Designer & Frontend Developer"
+        },
+        preferences: {
+          jobTitles: "Product Designer, Frontend Developer",
+          industries: "SaaS, FinTech, HealthTech",
+          employmentType: "Full-time",
+          workArrangement: "Hybrid",
+          locations: "Bengaluru, Remote",
+          expectedSalary: "₹18L – ₹25L",
+          experienceLevel: "Experienced professional",
+          yearsExperience: "3",
+          educationLevel: "B.Des / B.Tech"
+        },
+        skills: ["Figma", "Design Systems", "JavaScript", "HTML/CSS", "User Research", "Prototyping", "Accessibility", "Git"],
+        resumeProfile: {
+          order: ["summary", "skills", "experience", "internships", "projects", "education", "certifications", "achievements", "languages"],
+          include: { summary: true, education: true, experience: true, internships: true, projects: true, skills: true, certifications: true, achievements: true, languages: true },
+          summary: "Detail-oriented Product Designer and Frontend Developer with 3 years of experience crafting accessible web applications and scalable design systems using HTML, CSS, JavaScript, and Figma.",
+          education: [{ id: "ed1", title: "B.Des in Interaction Design", org: "MIT Institute of Design, Pune", period: "2019 – 2023", detail: "CGPA: 8.8 / 10" }],
+          experience: [{ id: "ex1", title: "Product Designer", org: "Loomis Cloud", period: "2023 – Present", detail: "Led redesign of onboarding flow, improving activation by 22% across 14,000+ SMB accounts." }],
+          internships: [{ id: "in1", title: "UX Design Intern", org: "Cedar Digital", period: "Jan 2023 – Jun 2023", detail: "Created responsive component specs and moderated 18 remote usability sessions." }],
+          projects: [{ id: "pr1", title: "HIREME Career Workspace", org: "Independent Project", period: "2026", detail: "Built a single-file career management prototype using HTML5, CSS3, and Vanilla JS." }],
+          certifications: [{ id: "ce1", title: "Google UX Design Professional Certificate", org: "Coursera", period: "2022", detail: "Completed 7-course specialization." }],
+          achievements: [{ id: "ac1", title: "Finalist, National Design Challenge", org: "DesignIndia", period: "2022", detail: "Recognized for accessible healthcare kiosk interface." }],
+          languages: [
+            { id: "lg1", title: "English", org: "Professional", period: "", detail: "Fluent speaking & writing" },
+            { id: "lg2", title: "Hindi", org: "Native", period: "", detail: "Conversational & writing" }
+          ]
+        },
+        savedJobs: ["job-1", "job-5"],
+        applications: [
+          { id: "app-1", jobId: "job-5", company: "Alder & Co.", position: "Product Designer", status: "Interview", appliedDate: "2026-12-10", resume: "Aarav_Rao_Resume_2026.pdf", notes: "Portfolio walkthrough scheduled." },
+          { id: "app-2", jobId: "job-1", company: "Kaveri Labs", position: "Frontend Developer", status: "Under Review", appliedDate: "2026-12-12", resume: "Aarav_Rao_Resume_2026.pdf", notes: "Recruiter acknowledged receipt." },
+          { id: "app-3", jobId: "job-3", company: "Arjun Systems", position: "Full Stack Developer", status: "Applied", appliedDate: "2026-12-15", resume: "Aarav_Rao_Resume_2026.pdf", notes: "Demo application saved locally." }
+        ],
+        activities: [
+          { id: "act-1", text: "Interview scheduled with Alder & Co. for Product Designer", time: "2 hours ago" },
+          { id: "act-2", text: "Saved Frontend Developer at Kaveri Labs", time: "Yesterday" },
+          { id: "act-3", text: "Updated skills profile with Accessibility & Git", time: "3 days ago" }
+        ],
+        builderTemplate: "classic",
+        interviewProgress: 1,
+        settings: { emailAlerts: true, weeklyDigest: true, interviewReminders: true, profileVisible: false }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        const merged = { ...def, ...parsed };
+        if (!merged.resumeProfile.order || !Array.isArray(merged.resumeProfile.order)) {
+          merged.resumeProfile.order = def.resumeProfile.order;
+        }
+        return merged;
+      } catch {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch { showToast("Could not save to localStorage.", "error"); }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[s]);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 220); }, 3200);
+    }
+
+    function openModal(title, bodyHtml, footerHtml = "") {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = bodyHtml;
+      document.getElementById("modal-footer").innerHTML = footerHtml || `<button type="button" class="btn btn-primary" onclick="closeModal()">Close</button>`;
+      document.getElementById("modal-overlay").classList.remove("hidden");
+      refreshIcons();
+    }
+
+    function closeModal() { document.getElementById("modal-overlay").classList.add("hidden"); }
+
+    function getInitials(name) {
+      return (name || "HR").split(" ").filter(Boolean).map(p => p[0]).slice(0, 2).join("").toUpperCase();
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 KB";
+      const k = 1024; const sizes = ["B", "KB", "MB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return `${(bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 1)} ${sizes[i]}`;
+    }
+
+    function getStatusBadgeClass(status) {
+      return ({ Saved: "badge-saved", Applied: "badge-applied", "Under Review": "badge-review", Interview: "badge-interview", Offer: "badge-offer", Rejected: "badge-rejected" })[status] || "badge-saved";
+    }
+
+    function calcProfileCompletion() {
+      let score = 0;
+      if (state.personal.fullName && state.personal.email) score += 20;
+      if (state.personal.phone && state.personal.city && state.personal.headline) score += 15;
+      if (state.preferences.jobTitles && state.preferences.expectedSalary) score += 15;
+      if (state.skills.length >= 3) score += 15;
+      if (state.resumeUploaded.parsed || state.resumeProfile.summary) score += 20;
+      if (state.resumeProfile.experience.length || state.resumeProfile.projects.length) score += 15;
+      return Math.min(100, score);
+    }
+
+    function logActivity(text) {
+      state.activities.unshift({ id: `act-${Date.now()}`, text, time: "Just now" });
+      state.activities = state.activities.slice(0, 6);
+    }
+
+    /* Master View Router: Homepage -> Auth -> Onboarding -> App Shell */
+    function renderAppView() {
+      const homeView = document.getElementById("home-view");
+      const authView = document.getElementById("auth-view");
+      const onboardView = document.getElementById("onboarding-view");
+      const shell = document.getElementById("app-shell");
+
+      homeView.classList.add("hidden");
+      authView.classList.add("hidden");
+      onboardView.classList.add("hidden");
+      shell.classList.add("hidden");
+
+      if (state.isAuthenticated) {
+        if (!state.onboardingCompleted) {
+          onboardView.classList.remove("hidden");
+          renderOnboarding();
+        } else {
+          shell.classList.remove("hidden");
+          syncSidebarUser();
+          if (state.sidebarCollapsed) document.getElementById("sidebar").classList.add("collapsed");
+          navigateTo(state.activeRoute || "overview");
+        }
+      } else if (state.showAuth) {
+        authView.classList.remove("hidden");
+      } else {
+        homeView.classList.remove("hidden");
+      }
+      refreshIcons();
+    }
+
+    function syncSidebarUser() {
+      document.getElementById("sidebar-avatar").textContent = getInitials(state.personal.fullName);
+      document.getElementById("sidebar-user-name").textContent = state.personal.fullName || "Demo User";
+      document.getElementById("sidebar-user-role").textContent = state.personal.headline || "Career Explorer";
+      document.getElementById("nav-apps-count").textContent = state.applications.length;
+    }
+
+    /* Public Homepage Interactions */
+    function initHomepage() {
+      const openLogin = () => { state.showAuth = true; renderAppView(); window.scrollTo(0, 0); };
+      document.getElementById("home-login-btn").addEventListener("click", openLogin);
+      document.getElementById("home-getstarted-btn").addEventListener("click", openLogin);
+      document.getElementById("hero-start-btn").addEventListener("click", openLogin);
+      document.getElementById("hero-explore-btn").addEventListener("click", openLogin);
+      document.getElementById("footer-login-link").addEventListener("click", e => { e.preventDefault(); openLogin(); });
+
+      const navLinks = document.getElementById("home-nav-links");
+      document.getElementById("home-menu-toggle").addEventListener("click", () => navLinks.classList.toggle("open"));
+      navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+      document.querySelectorAll(".faq-q").forEach(btn => {
+        btn.addEventListener("click", () => btn.closest(".faq-item").classList.toggle("open"));
+      });
+
+      document.getElementById("contact-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("ct-name").value.trim();
+        const email = document.getElementById("ct-email").value.trim();
+        const subject = document.getElementById("ct-subject").value.trim();
+        const msg = document.getElementById("ct-msg").value.trim();
+        const alert = document.getElementById("contact-alert");
+
+        if (!name || !email || !subject || !msg || !email.includes("@")) {
+          alert.className = "form-alert error";
+          alert.textContent = "Please complete all fields with a valid email address.";
+          return;
+        }
+        alert.className = "form-alert success";
+        alert.textContent = "Demo message validated! In this frontend-only prototype, no email is actually sent.";
+        e.target.reset();
+      });
+    }
+
+    /* Authentication */
+    function initAuth() {
+      const backHome = () => { state.showAuth = false; renderAppView(); window.scrollTo(0, 0); };
+      document.getElementById("auth-back-home-btn").addEventListener("click", backHome);
+      document.getElementById("auth-back-home-mobile").addEventListener("click", backHome);
+
+      document.getElementById("fill-demo-btn").addEventListener("click", () => {
+        document.getElementById("login-email").value = DEMO_EMAIL;
+        document.getElementById("login-password").value = DEMO_PASSWORD;
+        document.getElementById("login-error").classList.add("hidden");
+      });
+
+      document.getElementById("toggle-password-btn").addEventListener("click", () => {
+        const input = document.getElementById("login-password");
+        const isPw = input.type === "password";
+        input.type = isPw ? "text" : "password";
+        document.getElementById("toggle-password-btn").innerHTML = `<i data-lucide="${isPw ? "eye-off" : "eye"}"></i>`;
+        refreshIcons();
+      });
+
+      document.getElementById("login-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim().toLowerCase();
+        const pw = document.getElementById("login-password").value;
+        const err = document.getElementById("login-error");
+        const btn = document.getElementById("login-submit-btn");
+
+        if (!email || !pw) {
+          err.textContent = "Please enter both your email address and password.";
+          err.classList.remove("hidden"); return;
+        }
+        if (email !== DEMO_EMAIL || pw !== DEMO_PASSWORD) {
+          err.textContent = "Invalid demo credentials. Use demo@hireme.app and HireMe@123.";
+          err.classList.remove("hidden"); return;
+        }
+        err.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "Signing in...";
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = `Sign in <i data-lucide="arrow-right"></i>`;
+          state.isAuthenticated = true;
+          state.showAuth = false;
+          saveState();
+          showToast("Signed in to HIREME demo workspace.");
+          renderAppView();
+        }, 350);
+      });
+
+      document.getElementById("forgot-password-btn").addEventListener("click", () => {
+        openModal("Password Reset (Not Connected)", `<p>Backend authentication is not connected in this frontend prototype.</p><div class="form-alert info"><strong>Demo Login:</strong> demo@hireme.app / HireMe@123</div>`);
+      });
+      document.getElementById("google-auth-btn").addEventListener("click", () => {
+        openModal("Google Sign-In Pending Backend", `<p>Google OAuth is visibly reserved for production and disabled pending backend configuration.</p>`);
+      });
+      document.getElementById("create-account-btn").addEventListener("click", () => {
+        openModal("Request Access / Create Account", `<p>Real account creation is disabled in this frontend-only prototype. Please use the demo login credentials to explore HIREME.</p>`);
+      });
+    }
+
+    function handleLogout() {
+      state.isAuthenticated = false;
+      state.showAuth = false;
+      saveState();
+      showToast("You have been logged out.");
+      renderAppView();
+      window.scrollTo(0, 0);
+    }
+
+    /* Onboarding */
+    const ONBOARDING_STEPS = ["Personal", "Preferences", "Experience", "Skills", "Resume"];
+    const SUGGESTED_SKILLS = ["SQL", "Python", "React", "TypeScript", "Docker", "Data Visualization", "Stakeholder Management", "Usability Testing"];
+
+    function renderOnboarding() {
+      const step = state.onboardingStep;
+      document.getElementById("onboarding-stepper").innerHTML = ONBOARDING_STEPS.map((label, idx) => {
+        const num = idx + 1;
+        return `<li class="step-item ${num === step ? "active" : (num < step ? "completed" : "")}"><div class="step-circle">${num < step ? "✓" : num}</div><span>${label}</span></li>`;
+      }).join("");
+      document.getElementById("onboard-step-label").textContent = `Step ${step} of 5`;
+      document.getElementById("onboard-prev-btn").disabled = step === 1;
+      document.getElementById("onboard-next-btn").innerHTML = step === 5 ? `Complete &amp; Enter Dashboard <i data-lucide="check"></i>` : `Next <i data-lucide="arrow-right"></i>`;
+
+      const container = document.getElementById("onboarding-step-content");
+      if (step === 1) {
+        container.innerHTML = `
+          <h2 class="card-title">Personal information</h2>
+          <p class="card-subtitle" style="margin-bottom:16px;">How you would like to appear on resumes and outreach templates.</p>
+          <div class="form-grid">
+            <div class="form-group"><label for="ob-name">Full name *</label><input id="ob-name" type="text" value="${escapeHtml(state.personal.fullName)}" /></div>
+            <div class="form-group"><label for="ob-email">Email *</label><input id="ob-email" type="email" value="${escapeHtml(state.personal.email)}" /></div>
+            <div class="form-group"><label for="ob-phone">Phone number</label><input id="ob-phone" type="tel" value="${escapeHtml(state.personal.phone)}" /></div>
+            <div class="form-group"><label for="ob-city">Current city</label><input id="ob-city" type="text" value="${escapeHtml(state.personal.city)}" /></div>
+          </div>
+          <div class="form-group"><label for="ob-headline">Professional headline *</label><input id="ob-headline" type="text" value="${escapeHtml(state.personal.headline)}" /></div>
+        `;
+      } else if (step === 2) {
+        container.innerHTML = `
+          <h2 class="card-title">Career preferences</h2>
+          <p class="card-subtitle" style="margin-bottom:16px;">Used to filter and highlight matching demo roles.</p>
+          <div class="form-grid">
+            <div class="form-group"><label for="ob-titles">Preferred job titles</label><input id="ob-titles" type="text" value="${escapeHtml(state.preferences.jobTitles)}" /></div>
+            <div class="form-group"><label for="ob-ind">Preferred industries</label><input id="ob-ind" type="text" value="${escapeHtml(state.preferences.industries)}" /></div>
+            <div class="form-group"><label for="ob-type">Employment type</label><select id="ob-type">${["Full-time", "Internship", "Contract", "Part-time"].map(o => `<option ${state.preferences.employmentType === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>
+            <div class="form-group"><label for="ob-loc">Preferred locations</label><input id="ob-loc" type="text" value="${escapeHtml(state.preferences.locations)}" /></div>
+          </div>
+          <div class="form-group"><label>Work arrangement</label>
+            <div class="option-cards">${["Remote", "Hybrid", "On-site"].map(arr => `<div class="option-card ${state.preferences.workArrangement === arr ? "selected" : ""}" data-arr="${arr}"><strong>${arr}</strong><span>${arr === "Remote" ? "Work anywhere" : arr === "Hybrid" ? "Office & home" : "In-person"}</span></div>`).join("")}</div>
+          </div>
+          <div class="form-group"><label for="ob-sal">Expected salary</label><input id="ob-sal" type="text" value="${escapeHtml(state.preferences.expectedSalary)}" /></div>
+        `;
+        container.querySelectorAll(".option-card").forEach(card => card.addEventListener("click", () => {
+          state.preferences.workArrangement = card.dataset.arr;
+          container.querySelectorAll(".option-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+        }));
+      } else if (step === 3) {
+        container.innerHTML = `
+          <h2 class="card-title">Professional experience</h2>
+          <p class="card-subtitle" style="margin-bottom:16px;">Select your current career stage and education.</p>
+          <div class="form-group"><label>Experience level</label>
+            <div class="option-cards">${["Fresher", "Internship experience", "Experienced professional"].map(lvl => `<div class="option-card ${state.preferences.experienceLevel === lvl ? "selected" : ""}" data-lvl="${lvl}"><strong>${lvl}</strong><span>${lvl === "Fresher" ? "Starting out" : lvl === "Internship experience" ? "Completed internships" : "1+ years full-time"}</span></div>`).join("")}</div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label for="ob-years">Years of experience</label><input id="ob-years" type="number" min="0" max="40" value="${escapeHtml(state.preferences.yearsExperience)}" /></div>
+            <div class="form-group"><label for="ob-edu">Education level</label><select id="ob-edu">${["High School", "Diploma", "B.Des / B.Tech", "Bachelor's Degree", "Master's Degree", "PhD"].map(o => `<option ${state.preferences.educationLevel === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>
+          </div>
+        `;
+        container.querySelectorAll(".option-card").forEach(card => card.addEventListener("click", () => {
+          state.preferences.experienceLevel = card.dataset.lvl;
+          container.querySelectorAll(".option-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+        }));
+      } else if (step === 4) {
+        container.innerHTML = `
+          <h2 class="card-title">Core skills</h2>
+          <p class="card-subtitle" style="margin-bottom:14px;">Add skills to power ATS comparisons.</p>
+          <div class="flex-row">
+            <input id="ob-skill-input" type="text" placeholder="Type a skill (e.g. React)" style="flex:1; min-width:200px;" />
+            <button type="button" id="ob-add-skill-btn" class="btn btn-primary">Add Skill</button>
+          </div>
+          <div class="tag-list">${state.skills.map((s, i) => `<span class="tag">${escapeHtml(s)} <button type="button" data-rm-sk="${i}">&times;</button></span>`).join("")}</div>
+          <p class="small-text muted-text" style="margin:14px 0 6px;">Suggested skills:</p>
+          <div class="tag-list">${SUGGESTED_SKILLS.filter(s => !state.skills.includes(s)).map(s => `<button type="button" class="tag-suggestion" data-add-sk="${escapeHtml(s)}">+ ${escapeHtml(s)}</button>`).join("")}</div>
+        `;
+        container.querySelectorAll("[data-rm-sk]").forEach(b => b.addEventListener("click", () => { state.skills.splice(Number(b.dataset.rmSk), 1); renderOnboarding(); }));
+        const add = () => { const v = document.getElementById("ob-skill-input").value.trim(); if (v && !state.skills.includes(v)) { state.skills.push(v); renderOnboarding(); } };
+        document.getElementById("ob-add-skill-btn").addEventListener("click", add);
+        document.getElementById("ob-skill-input").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+        container.querySelectorAll("[data-add-sk]").forEach(b => b.addEventListener("click", () => { if (!state.skills.includes(b.dataset.addSk)) { state.skills.push(b.dataset.addSk); renderOnboarding(); } }));
+      } else if (step === 5) {
+        renderResumeUploadWidget(container, true);
+      }
+      refreshIcons();
+    }
+
+    function captureOnboardingStep(step) {
+      if (step === 1) {
+        const name = document.getElementById("ob-name").value.trim();
+        const email = document.getElementById("ob-email").value.trim();
+        const headline = document.getElementById("ob-headline").value.trim();
+        if (!name || !email || !headline) { showToast("Please fill in name, email, and headline.", "error"); return false; }
+        state.personal = { fullName: name, email, phone: document.getElementById("ob-phone").value.trim(), city: document.getElementById("ob-city").value.trim(), headline };
+      } else if (step === 2) {
+        state.preferences.jobTitles = document.getElementById("ob-titles").value.trim();
+        state.preferences.industries = document.getElementById("ob-ind").value.trim();
+        state.preferences.employmentType = document.getElementById("ob-type").value;
+        state.preferences.locations = document.getElementById("ob-loc").value.trim();
+        state.preferences.expectedSalary = document.getElementById("ob-sal").value.trim();
+      } else if (step === 3) {
+        state.preferences.yearsExperience = document.getElementById("ob-years").value;
+        state.preferences.educationLevel = document.getElementById("ob-edu").value;
+      }
+      saveState(); return true;
+    }
+
+    function initOnboardingControls() {
+      document.getElementById("onboard-prev-btn").addEventListener("click", () => { if (state.onboardingStep > 1) { state.onboardingStep--; saveState(); renderOnboarding(); } });
+      document.getElementById("onboard-next-btn").addEventListener("click", () => {
+        if (!captureOnboardingStep(state.onboardingStep)) return;
+        if (state.onboardingStep < 5) { state.onboardingStep++; saveState(); renderOnboarding(); }
+        else { state.onboardingCompleted = true; state.activeRoute = "overview"; logActivity("Completed onboarding setup"); saveState(); showToast("Welcome to HIREME!"); renderAppView(); }
+      });
+      document.getElementById("skip-onboarding-btn").addEventListener("click", () => { state.onboardingCompleted = true; saveState(); renderAppView(); });
+      document.getElementById("onboarding-logout-btn").addEventListener("click", handleLogout);
+    }
+
+    /* Resume Upload Widget */
+    function renderResumeUploadWidget(container, isOnboarding = false) {
+      const meta = state.resumeUploaded;
+      container.innerHTML = `
+        <h2 class="card-title">${isOnboarding ? "Upload your resume" : "Upload Existing Resume"}</h2>
+        <p class="card-subtitle" style="margin-bottom:12px;">Supports PDF, DOCX, and TXT up to 5 MB. Parsing is simulated locally.</p>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload resume file">
+          <i data-lucide="upload-cloud"></i>
+          <h4>Drag &amp; drop your resume here</h4>
+          <p class="muted-text small-text">or click to browse (PDF, DOCX, TXT)</p>
+          <input type="file" id="resume-file-input" accept=".pdf,.docx,.txt" class="hidden" />
+        </div>
+        ${meta.name ? `
+          <div class="file-chip">
+            <div><strong>${escapeHtml(meta.name)}</strong><div class="small-text muted-text">${formatBytes(meta.size)} &bull; ${meta.parsed ? "Demo extraction complete" : "Ready"}</div></div>
+            <div class="flex-row">
+              <button type="button" class="btn btn-outline btn-sm" id="review-parsed-btn">Open Builder</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="remove-resume-btn">Remove</button>
+            </div>
+          </div>` : ""}
+        <div id="parse-progress-wrap" class="hidden">
+          <div class="progress-bar"><div id="parse-progress-fill" class="progress-bar-fill"></div></div>
+          <ul id="parse-stages" class="parse-stages">
+            <li class="parse-stage">1. Reading resume</li>
+            <li class="parse-stage">2. Extracting information</li>
+            <li class="parse-stage">3. Identifying skills</li>
+            <li class="parse-stage">4. Organizing professional details</li>
+            <li class="parse-stage">5. Preparing your profile</li>
+          </ul>
+        </div>
+      `;
+      const dz = container.querySelector("#dropzone");
+      const input = container.querySelector("#resume-file-input");
+      dz.addEventListener("click", () => input.click());
+      dz.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+      dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer.files[0]) processResumeFile(e.dataTransfer.files[0], container, isOnboarding); });
+      input.addEventListener("change", () => { if (input.files[0]) processResumeFile(input.files[0], container, isOnboarding); });
+      const rmBtn = container.querySelector("#remove-resume-btn");
+      if (rmBtn) rmBtn.addEventListener("click", () => { state.resumeUploaded = { name: "", size: 0, type: "", uploadedAt: "", parsed: false }; saveState(); renderResumeUploadWidget(container, isOnboarding); });
+      const revBtn = container.querySelector("#review-parsed-btn");
+      if (revBtn) revBtn.addEventListener("click", () => { state.onboardingCompleted = true; closeModal(); saveState(); renderAppView(); navigateTo("resume-builder"); });
+      refreshIcons();
+    }
+
+    function processResumeFile(file, container, isOnboarding) {
+      if (!/\.(pdf|docx|txt)$/i.test(file.name)) return showToast("Please upload PDF, DOCX, or TXT.", "error");
+      if (file.size > 5 * 1024 * 1024) return showToast("File exceeds 5 MB limit.", "error");
+      state.resumeUploaded = { name: file.name, size: file.size, type: file.type || "document", uploadedAt: new Date().toISOString().slice(0, 10), parsed: false };
+      saveState();
+
+      const wrap = container.querySelector("#parse-progress-wrap");
+      const fill = container.querySelector("#parse-progress-fill");
+      const stages = Array.from(container.querySelectorAll(".parse-stage"));
+      wrap.classList.remove("hidden");
+
+      let step = 0;
+      const tick = () => {
+        if (step < stages.length) {
+          stages.forEach((s, i) => { s.classList.toggle("done", i < step); s.classList.toggle("active", i === step); });
+          fill.style.width = `${((step + 1) / stages.length) * 100}%`;
+          step++; setTimeout(tick, 420);
+        } else {
+          state.resumeUploaded.parsed = true;
+          logActivity(`Uploaded and ran demo extraction on ${file.name}`);
+          saveState(); showToast("Demo resume extraction completed!");
+          renderResumeUploadWidget(container, isOnboarding);
+        }
+      };
+      tick();
+    }
+
+    /* Dashboard Navigation */
+    const ROUTE_META = {
+      overview: { title: "Overview", sub: "Your career workspace at a glance" },
+      jobs: { title: "Find Jobs", sub: "15 diverse demo listings with search and filters" },
+      applications: { title: "My Applications", sub: "Track statuses, interviews, and notes" },
+      "resume-builder": { title: "Resume Builder", sub: "Create, upload, reorder sections, and print to PDF" },
+      "resume-optimizer": { title: "Resume Optimizer", sub: "Simulated ATS match scoring and keyword gaps" },
+      "cover-letters": { title: "Cover Letters", sub: "Tailored demo cover letter generator" },
+      "interview-coach": { title: "AI Interview Coach", sub: "Practice questions and structured guidance" },
+      outreach: { title: "Recruiter Outreach", sub: "Polished cold-email templates ready to copy" },
+      profile: { title: "My Profile", sub: "Personal details, career preferences, experience & skills" },
+      settings: { title: "Settings", sub: "Notifications, privacy, and local demo storage" }
+    };
+
+    function navigateTo(route) {
+      if (!ROUTE_META[route]) route = "overview";
+      state.activeRoute = route;
+      saveState();
+
+      document.getElementById("page-title").textContent = ROUTE_META[route].title;
+      document.getElementById("page-subtitle").textContent = ROUTE_META[route].sub;
+      document.querySelectorAll(".sidebar-nav .nav-item").forEach(item => item.classList.toggle("active", item.dataset.route === route));
+      document.getElementById("sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebar-backdrop").classList.add("hidden");
+
+      const main = document.getElementById("main-content");
+      main.classList.remove("view-fade");
+      void main.offsetWidth;
+      main.classList.add("view-fade");
+
+      const renderers = {
+        overview: renderOverview,
+        jobs: renderJobs,
+        applications: renderApplications,
+        "resume-builder": renderResumeBuilder,
+        "resume-optimizer": renderResumeOptimizer,
+        "cover-letters": renderCoverLetters,
+        "interview-coach": renderInterviewCoach,
+        outreach: renderOutreach,
+        profile: renderProfile,
+        settings: renderSettings
+      };
+      renderers[route](main);
+      syncSidebarUser();
+      refreshIcons();
+    }
+
+    /* Route: Overview */
+    function renderOverview(main) {
+      const completion = calcProfileCompletion();
+      const interviewCount = state.applications.filter(a => a.status === "Interview").length;
+      const offerCount = state.applications.filter(a => a.status === "Offer").length;
+      main.innerHTML = `
+        <div class="stack">
+          <div class="card card-forest flex-between">
+            <div>
+              <p class="accent-eyebrow">Welcome back</p>
+              <h2 class="serif-heading" style="font-size:1.75rem;">Hello, <span class="editorial-italic" style="color:var(--gold);">${escapeHtml(state.personal.fullName.split(" ")[0])}</span></h2>
+              <p style="margin:6px 0 0; color:rgba(245,240,229,0.84); font-size:0.9rem;">
+                ${state.resumeUploaded.name ? `Active resume: <strong>${escapeHtml(state.resumeUploaded.name)}</strong>` : "Manage your resume, explore 15 demo roles, and track applications."}
+              </p>
+            </div>
+            <div class="flex-row">
+              <button type="button" class="btn btn-secondary" data-nav="jobs"><i data-lucide="search"></i> Browse 15 Jobs</button>
+              <button type="button" class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(216,200,167,0.45);" data-nav="resume-builder"><i data-lucide="file-pen-line"></i> Resume Builder</button>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="card stat-card"><span class="stat-label">Profile Completion</span><span class="stat-value">${completion}%</span><div class="progress-bar"><div class="progress-bar-fill" style="width:${completion}%"></div></div></div>
+            <div class="card stat-card"><span class="stat-label">Active Applications</span><span class="stat-value">${state.applications.length}</span><span class="stat-meta">${offerCount} offer(s) &bull; ${state.savedJobs.length} saved</span></div>
+            <div class="card stat-card"><span class="stat-label">Upcoming Interviews</span><span class="stat-value">${interviewCount}</span><span class="stat-meta">Alder &amp; Co.</span></div>
+            <div class="card stat-card"><span class="stat-label">Skills Indexed</span><span class="stat-value">${state.skills.length}</span><span class="stat-meta">Used in ATS Demo</span></div>
+          </div>
+
+          <div class="grid-asym">
+            <div class="card">
+              <div class="card-header">
+                <div><h3 class="card-title">Recommended Roles</h3><p class="card-subtitle">Curated demo listings</p></div>
+                <button type="button" class="btn btn-ghost btn-sm" data-nav="jobs">View all 15 <i data-lucide="arrow-right"></i></button>
+              </div>
+              <div class="stack" style="gap:10px;">
+                ${SAMPLE_JOBS.slice(0, 4).map(job => `
+                  <div class="resume-entry" style="background:var(--white); margin:0;">
+                    <div class="flex-between">
+                      <div><strong style="color:var(--forest);">${escapeHtml(job.title)}</strong><div class="small-text muted-text">${escapeHtml(job.company)} &bull; ${escapeHtml(job.location)} &bull; ${escapeHtml(job.salary)}</div></div>
+                      <button type="button" class="btn btn-outline btn-sm" data-open-job="${job.id}">View</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div class="stack">
+              <div class="card card-champagne">
+                <h3 class="card-title" style="margin-bottom:10px;">Quick Actions</h3>
+                <div class="grid-2" style="gap:10px;">
+                  <button type="button" class="btn btn-outline btn-sm" data-nav="resume-optimizer"><i data-lucide="scan-search"></i> ATS Check</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-nav="cover-letters"><i data-lucide="scroll-text"></i> Cover Letter</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-nav="interview-coach"><i data-lucide="message-square-quote"></i> Mock Prep</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-nav="outreach"><i data-lucide="mail-plus"></i> Outreach</button>
+                </div>
+              </div>
+              <div class="card">
+                <h3 class="card-title" style="margin-bottom:10px;">Recent Activity</h3>
+                <div class="stack" style="gap:8px;">
+                  ${state.activities.map(a => `<div style="border-bottom:1px solid var(--border); padding-bottom:7px;"><div style="font-size:0.86rem;">${escapeHtml(a.text)}</div><div class="small-text muted-text">${escapeHtml(a.time)}</div></div>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      main.querySelectorAll("[data-nav]").forEach(btn => btn.addEventListener("click", () => navigateTo(btn.dataset.nav)));
+      main.querySelectorAll("[data-open-job]").forEach(btn => btn.addEventListener("click", () => openJobDetailModal(btn.dataset.openJob)));
+    }
+
+    /* Route: Find Jobs (15 Listings) */
+    function renderJobs(main) {
+      main.innerHTML = `
+        <div class="stack">
+          <div class="form-alert info" style="margin:0;"><strong>Demo Listings:</strong> All 15 job listings below are realistic sample data stored locally for exploration.</div>
+          <div class="card">
+            <div class="filter-bar">
+              <input type="text" id="job-q" placeholder="Search role, company, or skill..." />
+              <input type="text" id="job-loc" placeholder="Location (e.g. Remote, Pune)" />
+              <select id="job-type"><option value="">All types</option><option>Full-time</option><option>Internship</option></select>
+              <select id="job-arr"><option value="">All arrangements</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select>
+              <select id="job-exp"><option value="">Any experience</option><option>Fresher</option><option>1-3 years</option><option>2-4 years</option><option>2-5 years</option><option>3-5 years</option></select>
+            </div>
+            <div class="flex-between"><span id="job-count-label" class="small-text muted-text"></span><button type="button" id="job-reset-btn" class="text-link-btn">Reset filters</button></div>
+          </div>
+          <div id="jobs-grid" class="grid-3"></div>
+        </div>
+      `;
+      const applyFilters = () => {
+        const q = document.getElementById("job-q").value.trim().toLowerCase();
+        const loc = document.getElementById("job-loc").value.trim().toLowerCase();
+        const type = document.getElementById("job-type").value;
+        const arr = document.getElementById("job-arr").value;
+        const exp = document.getElementById("job-exp").value;
+        const filtered = SAMPLE_JOBS.filter(j =>
+          (!q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.skills.some(s => s.toLowerCase().includes(q))) &&
+          (!loc || j.location.toLowerCase().includes(loc)) &&
+          (!type || j.type === type) && (!arr || j.arrangement === arr) && (!exp || j.experience === exp)
+        );
+        document.getElementById("job-count-label").textContent = `Showing ${filtered.length} of ${SAMPLE_JOBS.length} demo roles`;
+        const grid = document.getElementById("jobs-grid");
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="card empty-state" style="grid-column:1/-1;"><i data-lucide="search-x"></i><p>No jobs match your filters.</p></div>`;
+          refreshIcons(); return;
+        }
+        grid.innerHTML = filtered.map(job => {
+          const saved = state.savedJobs.includes(job.id);
+          const applied = state.applications.some(a => a.jobId === job.id);
+          return `
+            <article class="card job-card">
+              <div class="flex-between" style="align-items:flex-start;">
+                <div><div class="job-company">${escapeHtml(job.company)}</div><h3 class="job-title">${escapeHtml(job.title)}</h3></div>
+                <button type="button" class="icon-btn" data-save-job="${job.id}" aria-label="Save job"><i data-lucide="${saved ? "bookmark-check" : "bookmark"}"></i></button>
+              </div>
+              <div class="job-meta">
+                <span><i data-lucide="map-pin"></i> ${escapeHtml(job.location)}</span>
+                <span><i data-lucide="clock"></i> ${escapeHtml(job.experience)}</span>
+                <span><i data-lucide="wallet"></i> ${escapeHtml(job.salary)}</span>
+              </div>
+              <div class="tag-list" style="margin-top:0;">
+                <span class="badge badge-gold">${escapeHtml(job.arrangement)}</span>
+                ${job.skills.slice(0, 3).map(s => `<span class="badge badge-forest">${escapeHtml(s)}</span>`).join("")}
+              </div>
+              <div class="flex-row" style="margin-top:auto; padding-top:8px;">
+                <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-detail-job="${job.id}">Details</button>
+                <button type="button" class="btn ${applied ? "btn-secondary" : "btn-primary"} btn-sm" style="flex:1;" data-apply-job="${job.id}" ${applied ? "disabled" : ""}>${applied ? "Applied (Demo)" : "Apply"}</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+        grid.querySelectorAll("[data-save-job]").forEach(btn => btn.addEventListener("click", () => {
+          const id = btn.dataset.saveJob;
+          if (state.savedJobs.includes(id)) { state.savedJobs = state.savedJobs.filter(x => x !== id); showToast("Removed from saved jobs."); }
+          else { state.savedJobs.push(id); showToast("Job saved."); }
+          saveState(); applyFilters();
+        }));
+        grid.querySelectorAll("[data-detail-job]").forEach(btn => btn.addEventListener("click", () => openJobDetailModal(btn.dataset.detailJob)));
+        grid.querySelectorAll("[data-apply-job]").forEach(btn => btn.addEventListener("click", () => applyToSampleJob(btn.dataset.applyJob, applyFilters)));
+        refreshIcons();
+      };
+      ["job-q", "job-loc", "job-type", "job-arr", "job-exp"].forEach(id => {
+        document.getElementById(id).addEventListener("input", applyFilters);
+        document.getElementById(id).addEventListener("change", applyFilters);
+      });
+      document.getElementById("job-reset-btn").addEventListener("click", () => {
+        ["job-q", "job-loc", "job-type", "job-arr", "job-exp"].forEach(id => document.getElementById(id).value = "");
+        applyFilters();
+      });
+      applyFilters();
+    }
+
+    function openJobDetailModal(jobId) {
+      const job = SAMPLE_JOBS.find(j => j.id === jobId);
+      if (!job) return;
+      const applied = state.applications.some(a => a.jobId === job.id);
+      openModal(
+        job.title,
+        `<div class="flex-between" style="margin-bottom:10px;"><strong style="color:var(--green);">${escapeHtml(job.company)}</strong><span class="badge badge-gold">${escapeHtml(job.arrangement)} &bull; ${escapeHtml(job.type)}</span></div>
+         <div class="job-meta" style="margin-bottom:12px;"><span><i data-lucide="map-pin"></i> ${escapeHtml(job.location)}</span><span><i data-lucide="briefcase"></i> ${escapeHtml(job.experience)}</span><span><i data-lucide="wallet"></i> ${escapeHtml(job.salary)}</span></div>
+         <p style="margin-bottom:12px;">${escapeHtml(job.description)}</p>
+         <div class="tag-list" style="margin-bottom:12px;">${job.skills.map(s => `<span class="badge badge-forest">${escapeHtml(s)}</span>`).join("")}</div>
+         <div class="form-alert info" style="margin:0;"><strong>Demo Notice:</strong> Applying saves a simulated record locally. Nothing is sent externally.</div>`,
+        `<button type="button" class="btn btn-outline" onclick="closeModal()">Close</button>
+         <button type="button" class="btn btn-primary" ${applied ? "disabled" : ""} onclick="applyToSampleJob('${job.id}'); closeModal();">${applied ? "Already Applied (Demo)" : "Apply (Simulated)"}</button>`
+      );
+    }
+
+    function applyToSampleJob(jobId, onDone) {
+      const job = SAMPLE_JOBS.find(j => j.id === jobId);
+      if (!job || state.applications.some(a => a.jobId === jobId)) return;
+      state.applications.unshift({ id: `app-${Date.now()}`, jobId: job.id, company: job.company, position: job.title, status: "Applied", appliedDate: new Date().toISOString().slice(0, 10), resume: state.resumeUploaded.name || "Aarav_Rao_Resume_2026.pdf", notes: "Demo application." });
+      logActivity(`Recorded demo application for ${job.title} at ${job.company}`);
+      saveState(); syncSidebarUser(); showToast(`Demo application added for ${job.company}.`);
+      if (onDone) onDone();
+    }
+
+    /* Route: My Applications */
+    function renderApplications(main) {
+      const statuses = ["Saved", "Applied", "Under Review", "Interview", "Offer", "Rejected"];
+      main.innerHTML = `
+        <div class="stack">
+          <div class="form-alert info" style="margin:0;"><strong>Simulated Tracker:</strong> Application records are stored locally in your browser.</div>
+          <div class="card">
+            <div class="card-header">
+              <div><h3 class="card-title">Application Pipeline</h3><p class="card-subtitle">Update statuses manually or add new records</p></div>
+              <button type="button" class="btn btn-primary btn-sm" id="add-app-btn"><i data-lucide="plus"></i> Add Application</button>
+            </div>
+            ${state.applications.length ? `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Company</th><th>Position</th><th>Applied Date</th><th>Resume</th><th>Status</th><th>Actions</th></tr></thead>
+                  <tbody>${state.applications.map(app => `
+                    <tr>
+                      <td><strong>${escapeHtml(app.company)}</strong></td>
+                      <td>${escapeHtml(app.position)}</td>
+                      <td>${escapeHtml(app.appliedDate)}</td>
+                      <td class="small-text muted-text">${escapeHtml(app.resume)}</td>
+                      <td><select class="badge ${getStatusBadgeClass(app.status)}" data-status-app="${app.id}" style="width:auto; padding:4px 8px; border:1px solid transparent; font-weight:600;">${statuses.map(s => `<option value="${s}" ${app.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+                      <td><button type="button" class="btn btn-ghost btn-sm" data-del-app="${app.id}"><i data-lucide="trash-2"></i></button></td>
+                    </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>` : `<div class="empty-state"><i data-lucide="clipboard-list"></i><p>No applications tracked yet.</p></div>`}
+          </div>
+        </div>
+      `;
+      main.querySelectorAll("[data-status-app]").forEach(sel => sel.addEventListener("change", () => {
+        const app = state.applications.find(a => a.id === sel.dataset.statusApp);
+        if (app) { app.status = sel.value; sel.className = `badge ${getStatusBadgeClass(sel.value)}`; saveState(); showToast(`Status updated to ${sel.value}.`); }
+      }));
+      main.querySelectorAll("[data-del-app]").forEach(btn => btn.addEventListener("click", () => {
+        state.applications = state.applications.filter(a => a.id !== btn.dataset.delApp);
+        saveState(); renderApplications(main); syncSidebarUser(); refreshIcons(); showToast("Application removed.");
+      }));
+      document.getElementById("add-app-btn").addEventListener("click", () => {
+        openModal("Add Application", `<div class="form-group"><label>Company</label><input id="na-co" type="text" /></div><div class="form-group"><label>Position</label><input id="na-pos" type="text" /></div><div class="form-group"><label>Status</label><select id="na-st">${statuses.map(s => `<option>${s}</option>`).join("")}</select></div>`, `<button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button type="button" class="btn btn-primary" id="na-save">Save</button>`);
+        document.getElementById("na-save").addEventListener("click", () => {
+          const co = document.getElementById("na-co").value.trim(), pos = document.getElementById("na-pos").value.trim();
+          if (!co || !pos) return showToast("Company and position are required.", "error");
+          state.applications.unshift({ id: `app-${Date.now()}`, jobId: null, company: co, position: pos, status: document.getElementById("na-st").value, appliedDate: new Date().toISOString().slice(0, 10), resume: state.resumeUploaded.name || "Aarav_Rao_Resume_2026.pdf", notes: "" });
+          saveState(); closeModal(); renderApplications(main); refreshIcons(); showToast("Application added.");
+        });
+      });
+    }
+
+    /* Route: Expanded Resume Builder */
+    function renderResumeBuilder(main) {
+      const rp = state.resumeProfile;
+      const entrySections = ["education", "experience", "internships", "projects", "certifications", "achievements", "languages"];
+
+      main.innerHTML = `
+        <div class="stack">
+          <div class="card no-print flex-between">
+            <div class="flex-row">
+              <button type="button" class="btn btn-primary btn-sm" id="rb-new-btn"><i data-lucide="file-plus-2"></i> New Resume</button>
+              <button type="button" class="btn btn-outline btn-sm" id="rb-upload-btn"><i data-lucide="upload"></i> Upload Existing</button>
+              ${["classic", "modern", "executive"].map(t => `<button type="button" class="btn ${state.builderTemplate === t ? "btn-secondary" : "btn-outline"} btn-sm" data-tpl="${t}">${t.charAt(0).toUpperCase() + t.slice(1)}</button>`).join("")}
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()"><i data-lucide="printer"></i> Print / Download PDF</button>
+          </div>
+
+          <div class="grid-asym">
+            <div class="stack no-print">
+              <!-- Personal Details -->
+              <div class="card">
+                <h3 class="card-title" style="margin-bottom:12px;">Personal Details</h3>
+                <div class="form-grid">
+                  <div class="form-group"><label>Full Name</label><input id="rb-name" type="text" value="${escapeHtml(state.personal.fullName)}" /></div>
+                  <div class="form-group"><label>Headline</label><input id="rb-head" type="text" value="${escapeHtml(state.personal.headline)}" /></div>
+                  <div class="form-group"><label>Email</label><input id="rb-email" type="email" value="${escapeHtml(state.personal.email)}" /></div>
+                  <div class="form-group"><label>Phone</label><input id="rb-phone" type="tel" value="${escapeHtml(state.personal.phone)}" /></div>
+                </div>
+                <div class="form-group"><label>City</label><input id="rb-city" type="text" value="${escapeHtml(state.personal.city)}" /></div>
+                <button type="button" class="btn btn-outline btn-sm" id="rb-save-personal">Save Details</button>
+              </div>
+
+              <!-- Rearrange & Toggle Sections -->
+              <div class="card">
+                <h3 class="card-title" style="margin-bottom:4px;">Section Order &amp; Visibility</h3>
+                <p class="card-subtitle" style="margin-bottom:12px;">Move sections up or down and toggle inclusion in your live resume.</p>
+                ${rp.order.map((key, idx) => {
+                  const meta = ALL_RESUME_SECTIONS.find(s => s.key === key) || { label: key };
+                  return `
+                    <div class="section-order-bar">
+                      <label class="toggle-switch" style="color:var(--forest); font-weight:600;">
+                        <input type="checkbox" data-toggle-sec="${key}" ${rp.include[key] ? "checked" : ""} /> ${escapeHtml(meta.label)}
+                      </label>
+                      <div class="flex-row">
+                        <button type="button" class="btn btn-outline btn-xs" data-move="${idx}:-1" ${idx === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+                        <button type="button" class="btn btn-outline btn-xs" data-move="${idx}:1" ${idx === rp.order.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+                      </div>
+                    </div>`;
+                }).join("")}
+              </div>
+
+              <!-- Summary -->
+              <div class="card">
+                <h3 class="card-title" style="margin-bottom:10px;">Professional Summary</h3>
+                <textarea id="rb-summary" rows="3">${escapeHtml(rp.summary)}</textarea>
+                <button type="button" class="btn btn-outline btn-sm" id="rb-save-summary" style="margin-top:8px;">Save Summary</button>
+              </div>
+
+              <!-- Skills -->
+              <div class="card">
+                <h3 class="card-title" style="margin-bottom:10px;">Skills</h3>
+                <div class="flex-row">
+                  <input id="rb-skill-in" type="text" placeholder="Add a skill..." style="flex:1;" />
+                  <button type="button" class="btn btn-primary btn-sm" id="rb-add-skill">Add</button>
+                </div>
+                <div class="tag-list">${state.skills.map((s, i) => `<span class="tag">${escapeHtml(s)} <button type="button" data-rb-rmsk="${i}">&times;</button></span>`).join("")}</div>
+              </div>
+
+              <!-- Entry Sections -->
+              ${entrySections.map(key => {
+                const label = (ALL_RESUME_SECTIONS.find(s => s.key === key) || { label: key }).label;
+                return `
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">${escapeHtml(label)}</h3>
+                      <button type="button" class="btn btn-outline btn-sm" data-rb-add="${key}"><i data-lucide="plus"></i> Add</button>
+                    </div>
+                    ${rp[key].length ? rp[key].map(item => `
+                      <div class="resume-entry">
+                        <div class="flex-between">
+                          <div><strong>${escapeHtml(item.title)}</strong><div class="small-text muted-text">${escapeHtml(item.org)} ${item.period ? `&bull; ${escapeHtml(item.period)}` : ""}</div></div>
+                          <button type="button" class="icon-btn" data-rb-del="${key}:${item.id}" aria-label="Delete"><i data-lucide="trash-2"></i></button>
+                        </div>
+                        ${item.detail ? `<p class="small-text" style="margin:4px 0 0;">${escapeHtml(item.detail)}</p>` : ""}
+                      </div>`).join("") : `<p class="small-text muted-text" style="margin:0;">No entries yet.</p>`}
+                  </div>`;
+              }).join("")}
+            </div>
+
+            <!-- Live Preview -->
+            <div>
+              <div class="card" style="position:sticky; top:76px;">
+                <div class="card-header no-print">
+                  <h3 class="card-title">Live Preview</h3>
+                  <span class="badge badge-gold">${escapeHtml(state.builderTemplate.toUpperCase())}</span>
+                </div>
+                ${generateResumePaperHtml(state.builderTemplate)}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("rb-new-btn").addEventListener("click", () => {
+        openModal("Create New Resume Draft", `<p>This will clear current resume entries so you can start fresh (your login and jobs remain untouched).</p>`,
+          `<button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+           <button type="button" class="btn btn-primary" id="rb-confirm-new">Start Fresh</button>`);
+        document.getElementById("rb-confirm-new").addEventListener("click", () => {
+          state.resumeProfile.summary = "";
+          ["education", "experience", "internships", "projects", "certifications", "achievements", "languages"].forEach(k => state.resumeProfile[k] = []);
+          saveState(); closeModal(); renderResumeBuilder(main); refreshIcons(); showToast("Started a fresh resume draft.");
+        });
+      });
+
+      document.getElementById("rb-upload-btn").addEventListener("click", () => {
+        openModal("Upload Existing Resume", `<div id="rb-upload-slot"></div>`, `<button type="button" class="btn btn-outline" onclick="closeModal()">Done</button>`);
+        renderResumeUploadWidget(document.getElementById("rb-upload-slot"), false);
+      });
+
+      main.querySelectorAll("[data-tpl]").forEach(btn => btn.addEventListener("click", () => {
+        state.builderTemplate = btn.dataset.tpl; saveState(); renderResumeBuilder(main); refreshIcons();
+      }));
+
+      document.getElementById("rb-save-personal").addEventListener("click", () => {
+        state.personal = { fullName: document.getElementById("rb-name").value.trim(), headline: document.getElementById("rb-head").value.trim(), email: document.getElementById("rb-email").value.trim(), phone: document.getElementById("rb-phone").value.trim(), city: document.getElementById("rb-city").value.trim() };
+        saveState(); syncSidebarUser(); renderResumeBuilder(main); refreshIcons(); showToast("Personal details updated.");
+      });
+
+      document.getElementById("rb-save-summary").addEventListener("click", () => {
+        state.resumeProfile.summary = document.getElementById("rb-summary").value.trim();
+        saveState(); renderResumeBuilder(main); refreshIcons(); showToast("Summary updated.");
+      });
+
+      document.getElementById("rb-add-skill").addEventListener("click", () => {
+        const v = document.getElementById("rb-skill-in").value.trim();
+        if (v && !state.skills.includes(v)) { state.skills.push(v); saveState(); renderResumeBuilder(main); refreshIcons(); }
+      });
+      main.querySelectorAll("[data-rb-rmsk]").forEach(b => b.addEventListener("click", () => {
+        state.skills.splice(Number(b.dataset.rbRmsk), 1); saveState(); renderResumeBuilder(main); refreshIcons();
+      }));
+
+      main.querySelectorAll("[data-toggle-sec]").forEach(chk => chk.addEventListener("change", () => {
+        state.resumeProfile.include[chk.dataset.toggleSec] = chk.checked; saveState(); renderResumeBuilder(main); refreshIcons();
+      }));
+
+      main.querySelectorAll("[data-move]").forEach(btn => btn.addEventListener("click", () => {
+        const [iStr, dirStr] = btn.dataset.move.split(":");
+        const i = Number(iStr), j = i + Number(dirStr);
+        if (j < 0 || j >= rp.order.length) return;
+        [rp.order[i], rp.order[j]] = [rp.order[j], rp.order[i]];
+        saveState(); renderResumeBuilder(main); refreshIcons();
+      }));
+
+      main.querySelectorAll("[data-rb-del]").forEach(btn => btn.addEventListener("click", () => {
+        const [key, id] = btn.dataset.rbDel.split(":");
+        state.resumeProfile[key] = state.resumeProfile[key].filter(x => x.id !== id);
+        saveState(); renderResumeBuilder(main); refreshIcons();
+      }));
+
+      main.querySelectorAll("[data-rb-add]").forEach(btn => btn.addEventListener("click", () => {
+        const key = btn.dataset.rbAdd;
+        openModal(`Add ${key.charAt(0).toUpperCase() + key.slice(1)} Entry`,
+          `<div class="form-group"><label>Title / Role / Degree</label><input id="re-t" type="text" /></div>
+           <div class="form-group"><label>Organization / Level</label><input id="re-o" type="text" /></div>
+           <div class="form-group"><label>Period / Year</label><input id="re-p" type="text" placeholder="e.g. 2024 – 2026" /></div>
+           <div class="form-group"><label>Details</label><textarea id="re-d" rows="3"></textarea></div>`,
+          `<button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button type="button" class="btn btn-primary" id="re-save">Add Entry</button>`);
+        document.getElementById("re-save").addEventListener("click", () => {
+          const title = document.getElementById("re-t").value.trim();
+          if (!title) return showToast("Title is required.", "error");
+          state.resumeProfile[key].push({ id: `${key}-${Date.now()}`, title, org: document.getElementById("re-o").value.trim(), period: document.getElementById("re-p").value.trim(), detail: document.getElementById("re-d").value.trim() });
+          saveState(); closeModal(); renderResumeBuilder(main); refreshIcons(); showToast("Entry added.");
+        });
+      }));
+    }
+
+    function generateResumePaperHtml(template = "classic") {
+      const rp = state.resumeProfile;
+      const listSection = (title, items) => items.length ? `
+        <div class="rp-section"><h4>${title}</h4>
+          ${items.map(i => `<div style="margin-bottom:7px;"><div class="flex-between"><strong>${escapeHtml(i.title)}</strong><span class="small-text muted-text">${escapeHtml(i.period)}</span></div><div class="small-text" style="color:var(--green);">${escapeHtml(i.org)}</div>${i.detail ? `<div class="small-text">${escapeHtml(i.detail)}</div>` : ""}</div>`).join("")}
+        </div>` : "";
+
+      const blocks = rp.order.map(key => {
+        if (!rp.include[key]) return "";
+        if (key === "summary" && rp.summary) return `<div class="rp-section"><h4>Professional Summary</h4><p class="small-text" style="margin:0;">${escapeHtml(rp.summary)}</p></div>`;
+        if (key === "skills" && state.skills.length) return `<div class="rp-section"><h4>Skills</h4><p class="small-text" style="margin:0;">${state.skills.map(escapeHtml).join(" &bull; ")}</p></div>`;
+        const label = (ALL_RESUME_SECTIONS.find(s => s.key === key) || { label: key }).label;
+        return Array.isArray(rp[key]) ? listSection(label, rp[key]) : "";
+      }).join("");
+
+      return `
+        <div class="resume-paper ${template}">
+          <div class="rp-header">
+            <h3>${escapeHtml(state.personal.fullName)}</h3>
+            <div style="color:var(--green); font-weight:600; font-size:0.9rem;">${escapeHtml(state.personal.headline)}</div>
+            <div class="small-text muted-text" style="margin-top:3px;">${escapeHtml(state.personal.email)} &bull; ${escapeHtml(state.personal.phone)} &bull; ${escapeHtml(state.personal.city)}</div>
+          </div>
+          ${blocks}
+        </div>`;
+    }
+
+    /* Route: Resume Optimizer */
+    function renderResumeOptimizer(main) {
+      main.innerHTML = `
+        <div class="stack">
+          <div class="form-alert info" style="margin:0;"><strong>Simulated ATS Analysis:</strong> Keyword matching runs locally against our 15 demo roles.</div>
+          <div class="card"><div class="form-group" style="margin:0;"><label for="opt-job-select">Select a target role</label><select id="opt-job-select">${SAMPLE_JOBS.map(j => `<option value="${j.id}">${escapeHtml(j.title)} — ${escapeHtml(j.company)}</option>`).join("")}</select></div></div>
+          <div id="opt-results" class="grid-asym"></div>
+        </div>
+      `;
+      const evaluate = () => {
+        const job = SAMPLE_JOBS.find(j => j.id === document.getElementById("opt-job-select").value) || SAMPLE_JOBS[0];
+        const lower = state.skills.map(s => s.toLowerCase());
+        const matched = job.skills.filter(s => lower.includes(s.toLowerCase()));
+        const missing = job.skills.filter(s => !lower.includes(s.toLowerCase()));
+        const pct = Math.round((matched.length / Math.max(1, job.skills.length)) * 100);
+        document.getElementById("opt-results").innerHTML = `
+          <div class="card flex-row" style="gap:22px; align-items:center;">
+            <div class="score-ring" style="--pct:${pct}%"><div class="score-ring-inner"><strong>${pct}%</strong><span>ATS DEMO</span></div></div>
+            <div><h3 class="card-title">${escapeHtml(job.title)}</h3><p class="card-subtitle">${matched.length} of ${job.skills.length} skills matched.</p>
+              <div class="tag-list">${matched.map(s => `<span class="badge badge-offer">✓ ${escapeHtml(s)}</span>`).join("")}${missing.map(s => `<span class="badge badge-rejected">Missing: ${escapeHtml(s)}</span>`).join("")}</div>
+            </div>
+          </div>
+          <div class="card card-champagne"><h3 class="card-title" style="margin-bottom:6px;">Suggested Keywords</h3><p class="small-text muted-text" style="margin-top:0;">Click to add directly to your profile.</p>
+            <div class="tag-list">${missing.length ? missing.map(s => `<button type="button" class="tag-suggestion" data-add-opt="${escapeHtml(s)}">+ Add ${escapeHtml(s)}</button>`).join("") : `<span class="badge badge-offer">All target skills matched!</span>`}</div>
+          </div>`;
+        document.querySelectorAll("[data-add-opt]").forEach(btn => btn.addEventListener("click", () => { state.skills.push(btn.dataset.addOpt); saveState(); showToast(`Added "${btn.dataset.addOpt}".`); evaluate(); }));
+      };
+      document.getElementById("opt-job-select").addEventListener("change", evaluate);
+      evaluate();
+    }
+
+    /* Route: Cover Letters */
+    function renderCoverLetters(main) {
+      main.innerHTML = `
+        <div class="grid-asym">
+          <div class="card no-print">
+            <h3 class="card-title" style="margin-bottom:4px;">Cover Letter Generator</h3>
+            <p class="card-subtitle" style="margin-bottom:14px;">Frontend template generator (Demo)</p>
+            <div class="form-group"><label for="cl-role">Job Title</label><input id="cl-role" type="text" value="Product Designer" /></div>
+            <div class="form-group"><label for="cl-co">Company Name</label><input id="cl-co" type="text" value="Alder & Co." /></div>
+            <div class="form-group"><label for="cl-note">Highlight / Focus</label><textarea id="cl-note" rows="4">building calm, accessible design systems and collaborating closely with engineers.</textarea></div>
+            <button type="button" class="btn btn-primary btn-block" id="cl-gen-btn"><i data-lucide="sparkles"></i> Generate Sample Letter</button>
+          </div>
+          <div class="card print-area">
+            <div class="card-header no-print"><h3 class="card-title">Draft Preview</h3><div class="flex-row"><button type="button" class="btn btn-outline btn-sm" id="cl-copy-btn"><i data-lucide="copy"></i> Copy</button><button type="button" class="btn btn-secondary btn-sm" onclick="window.print()"><i data-lucide="printer"></i> Print</button></div></div>
+            <textarea id="cl-output" rows="16" style="line-height:1.65;"></textarea>
+          </div>
+        </div>`;
+      const gen = () => {
+        document.getElementById("cl-output").value = `Dear Hiring Team at ${document.getElementById("cl-co").value.trim() || "your company"},\n\nI am writing to apply for the ${document.getElementById("cl-role").value.trim() || "open"} position. As a ${state.personal.headline} based in ${state.personal.city}, I bring hands-on experience in ${state.skills.slice(0, 4).join(", ")}.\n\nI admire your focus on ${document.getElementById("cl-note").value.trim()}. I would welcome the chance to discuss how my background can support your roadmap.\n\nWarm regards,\n${state.personal.fullName}\n${state.personal.email} | ${state.personal.phone}`;
+      };
+      gen();
+      document.getElementById("cl-gen-btn").addEventListener("click", () => { gen(); showToast("Cover letter updated."); });
+      document.getElementById("cl-copy-btn").addEventListener("click", () => { navigator.clipboard?.writeText(document.getElementById("cl-output").value); showToast("Copied to clipboard."); });
+    }
+
+    /* Route: Interview Coach */
+    function renderInterviewCoach(main) {
+      main.innerHTML = `
+        <div class="stack">
+          <div class="form-alert info" style="margin:0;"><strong>Demo Practice Mode:</strong> Feedback is simulated locally.</div>
+          <div class="card flex-between">
+            <div class="form-group" style="margin:0; min-width:240px;"><label for="ic-role">Target Role</label><select id="ic-role">${Object.keys(INTERVIEW_QUESTIONS).map(r => `<option>${r}</option>`).join("")}</select></div>
+            <div><span class="small-text muted-text">Questions practiced</span><div class="serif-heading" style="font-size:1.5rem;" id="ic-progress">${state.interviewProgress}</div></div>
+          </div>
+          <div id="ic-list" class="stack"></div>
+        </div>`;
+      const draw = () => {
+        const qs = INTERVIEW_QUESTIONS[document.getElementById("ic-role").value];
+        document.getElementById("ic-list").innerHTML = qs.map((item, idx) => `
+          <div class="card">
+            <span class="badge badge-gold">${escapeHtml(item.cat)}</span>
+            <h3 class="card-title" style="font-size:1.12rem; margin:8px 0 10px;">${escapeHtml(item.q)}</h3>
+            <textarea id="ic-ans-${idx}" rows="3" placeholder="Draft your answer here..."></textarea>
+            <div class="flex-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-primary btn-sm" data-eval="${idx}">Simulated Feedback</button>
+              <button type="button" class="btn btn-outline btn-sm" data-sample="${idx}">Sample Guidance</button>
+            </div>
+            <div id="ic-fb-${idx}" class="hidden" style="margin-top:10px;"></div>
+          </div>`).join("");
+        main.querySelectorAll("[data-sample]").forEach(btn => btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.sample), fb = document.getElementById(`ic-fb-${i}`);
+          fb.className = "form-alert info"; fb.innerHTML = `<strong>Sample Guidance:</strong> ${escapeHtml(qs[i].sample)}`;
+        }));
+        main.querySelectorAll("[data-eval]").forEach(btn => btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.eval), text = document.getElementById(`ic-ans-${i}`).value.trim(), words = text ? text.split(/\s+/).length : 0, fb = document.getElementById(`ic-fb-${i}`);
+          if (words < 10) { fb.className = "form-alert error"; fb.textContent = "Try adding more detail (aim for 40–120 words)."; }
+          else { fb.className = "form-alert success"; fb.innerHTML = `<strong>Simulated Feedback (${words} words):</strong> Solid structure. Consider adding one concrete metric.`; state.interviewProgress++; document.getElementById("ic-progress").textContent = state.interviewProgress; saveState(); }
+        }));
+      };
+      document.getElementById("ic-role").addEventListener("change", draw);
+      draw();
+    }
+
+    /* Route: Recruiter Outreach */
+    function renderOutreach(main) {
+      main.innerHTML = `
+        <div class="grid-asym">
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:4px;">Recruiter Outreach</h3>
+            <p class="card-subtitle" style="margin-bottom:14px;">Draft and copy emails locally.</p>
+            <div class="form-grid"><div class="form-group"><label>Recruiter Name</label><input id="or-name" type="text" value="Meera Nair" /></div><div class="form-group"><label>Company</label><input id="or-co" type="text" value="Alder & Co." /></div></div>
+            <div class="form-group"><label>Email Address</label><input id="or-email" type="email" value="meera.nair@example.com" /></div>
+            <div class="form-group"><label>Template</label><select id="or-tpl"><option value="intro">Warm Introduction</option><option value="followup">Post-Application Follow-up</option><option value="thankyou">Post-Interview Thank You</option></select></div>
+            <button type="button" class="btn btn-outline btn-sm" id="or-load-tpl">Apply Template</button>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Message Editor</h3><button type="button" class="btn btn-primary btn-sm" id="or-copy-btn"><i data-lucide="copy"></i> Copy Email</button></div>
+            <textarea id="or-msg" rows="13" style="line-height:1.6;"></textarea>
+          </div>
+        </div>`;
+      const applyTpl = () => {
+        const name = document.getElementById("or-name").value.trim() || "Hiring Team", co = document.getElementById("or-co").value.trim() || "your team", tpl = document.getElementById("or-tpl").value;
+        document.getElementById("or-msg").value = tpl === "intro"
+          ? `Subject: ${state.personal.headline} — Opportunities at ${co}\n\nHi ${name},\n\nI admire ${co}'s work and specialize in ${state.skills.slice(0, 3).join(", ")}. I would love to be considered for upcoming roles.\n\nWarm regards,\n${state.personal.fullName}\n${state.personal.phone}`
+          : tpl === "followup"
+          ? `Subject: Following up on my application — ${co}\n\nHi ${name},\n\nI wanted to reiterate my interest in the role at ${co}. Happy to share additional portfolio samples.\n\nBest,\n${state.personal.fullName}`
+          : `Subject: Thank you — ${co} Interview\n\nHi ${name},\n\nThank you for speaking with me today. I enjoyed learning about the team's goals.\n\nBest regards,\n${state.personal.fullName}`;
+      };
+      applyTpl();
+      document.getElementById("or-load-tpl").addEventListener("click", () => { applyTpl(); showToast("Template applied."); });
+      document.getElementById("or-copy-btn").addEventListener("click", () => { navigator.clipboard?.writeText(document.getElementById("or-msg").value); showToast("Copied to clipboard."); });
+    }
+
+    /* Route: Combined My Profile (Personal + Preferences + Experience + Skills) */
+    function renderProfile(main) {
+      const tab = state.profileTab || "personal";
+      main.innerHTML = `
+        <div class="card" style="max-width:860px;">
+          <div class="tabs-bar">
+            <button type="button" class="tab-btn ${tab === "personal" ? "active" : ""}" data-ptab="personal">Personal Details</button>
+            <button type="button" class="tab-btn ${tab === "preferences" ? "active" : ""}" data-ptab="preferences">Career Preferences</button>
+            <button type="button" class="tab-btn ${tab === "experience" ? "active" : ""}" data-ptab="experience">Experience &amp; Skills</button>
+          </div>
+          <div id="profile-tab-body"></div>
+        </div>
+      `;
+      main.querySelectorAll("[data-ptab]").forEach(btn => btn.addEventListener("click", () => {
+        state.profileTab = btn.dataset.ptab; saveState(); renderProfile(main); refreshIcons();
+      }));
+
+      const body = document.getElementById("profile-tab-body");
+      if (tab === "personal") {
+        body.innerHTML = `
+          <div class="form-grid">
+            <div class="form-group"><label for="pf-name">Full Name</label><input id="pf-name" type="text" value="${escapeHtml(state.personal.fullName)}" /></div>
+            <div class="form-group"><label for="pf-email">Email</label><input id="pf-email" type="email" value="${escapeHtml(state.personal.email)}" /></div>
+            <div class="form-group"><label for="pf-phone">Phone</label><input id="pf-phone" type="tel" value="${escapeHtml(state.personal.phone)}" /></div>
+            <div class="form-group"><label for="pf-city">City</label><input id="pf-city" type="text" value="${escapeHtml(state.personal.city)}" /></div>
+          </div>
+          <div class="form-group"><label for="pf-headline">Professional Headline</label><input id="pf-headline" type="text" value="${escapeHtml(state.personal.headline)}" /></div>
+          <div class="form-group"><label for="pf-summary">Professional Summary</label><textarea id="pf-summary" rows="3">${escapeHtml(state.resumeProfile.summary)}</textarea></div>
+          <button type="button" class="btn btn-primary" id="pf-save-personal">Save Personal Details</button>
+        `;
+        document.getElementById("pf-save-personal").addEventListener("click", () => {
+          state.personal = { fullName: document.getElementById("pf-name").value.trim(), email: document.getElementById("pf-email").value.trim(), phone: document.getElementById("pf-phone").value.trim(), city: document.getElementById("pf-city").value.trim(), headline: document.getElementById("pf-headline").value.trim() };
+          state.resumeProfile.summary = document.getElementById("pf-summary").value.trim();
+          saveState(); syncSidebarUser(); showToast("Personal details saved.");
+        });
+      } else if (tab === "preferences") {
+        body.innerHTML = `
+          <div class="form-grid">
+            <div class="form-group"><label for="pr-titles">Preferred Job Titles</label><input id="pr-titles" type="text" value="${escapeHtml(state.preferences.jobTitles)}" /></div>
+            <div class="form-group"><label for="pr-ind">Preferred Industries</label><input id="pr-ind" type="text" value="${escapeHtml(state.preferences.industries)}" /></div>
+            <div class="form-group"><label for="pr-type">Employment Type</label><select id="pr-type">${["Full-time", "Internship", "Contract", "Part-time"].map(o => `<option ${state.preferences.employmentType === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>
+            <div class="form-group"><label for="pr-arr">Work Arrangement</label><select id="pr-arr">${["Remote", "Hybrid", "On-site"].map(o => `<option ${state.preferences.workArrangement === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>
+            <div class="form-group"><label for="pr-loc">Preferred Locations</label><input id="pr-loc" type="text" value="${escapeHtml(state.preferences.locations)}" /></div>
+            <div class="form-group"><label for="pr-sal">Expected Salary</label><input id="pr-sal" type="text" value="${escapeHtml(state.preferences.expectedSalary)}" /></div>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn btn-primary" id="pr-save-btn">Save Preferences</button>
+            <button type="button" class="btn btn-outline" id="pr-revisit-btn">Re-run Onboarding Wizard</button>
+          </div>
+        `;
+        document.getElementById("pr-save-btn").addEventListener("click", () => {
+          state.preferences.jobTitles = document.getElementById("pr-titles").value.trim();
+          state.preferences.industries = document.getElementById("pr-ind").value.trim();
+          state.preferences.employmentType = document.getElementById("pr-type").value;
+          state.preferences.workArrangement = document.getElementById("pr-arr").value;
+          state.preferences.locations = document.getElementById("pr-loc").value.trim();
+          state.preferences.expectedSalary = document.getElementById("pr-sal").value.trim();
+          saveState(); showToast("Career preferences saved.");
+        });
+        document.getElementById("pr-revisit-btn").addEventListener("click", () => {
+          state.onboardingCompleted = false; state.onboardingStep = 1; saveState(); renderAppView();
+        });
+      } else {
+        body.innerHTML = `
+          <div class="form-grid">
+            <div class="form-group"><label for="ex-lvl">Experience Level</label><select id="ex-lvl">${["Fresher", "Internship experience", "Experienced professional"].map(o => `<option ${state.preferences.experienceLevel === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>
+            <div class="form-group"><label for="ex-yrs">Years of Experience</label><input id="ex-yrs" type="number" min="0" max="40" value="${escapeHtml(state.preferences.yearsExperience)}" /></div>
+          </div>
+          <div class="form-group"><label for="ex-edu">Education Level</label><select id="ex-edu">${["High School", "Diploma", "B.Des / B.Tech", "Bachelor's Degree", "Master's Degree", "PhD"].map(o => `<option ${state.preferences.educationLevel === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>
+          <div class="form-group">
+            <label>Skills</label>
+            <div class="flex-row">
+              <input id="pf-skill-in" type="text" placeholder="Add a skill..." style="flex:1;" />
+              <button type="button" class="btn btn-outline btn-sm" id="pf-add-skill">Add Skill</button>
+            </div>
+            <div class="tag-list">${state.skills.map((s, i) => `<span class="tag">${escapeHtml(s)} <button type="button" data-pf-rmsk="${i}">&times;</button></span>`).join("")}</div>
+          </div>
+          <button type="button" class="btn btn-primary" id="ex-save-btn">Save Experience &amp; Skills</button>
+        `;
+        document.getElementById("pf-add-skill").addEventListener("click", () => {
+          const v = document.getElementById("pf-skill-in").value.trim();
+          if (v && !state.skills.includes(v)) { state.skills.push(v); saveState(); renderProfile(main); }
+        });
+        body.querySelectorAll("[data-pf-rmsk]").forEach(b => b.addEventListener("click", () => {
+          state.skills.splice(Number(b.dataset.pfRmsk), 1); saveState(); renderProfile(main);
+        }));
+        document.getElementById("ex-save-btn").addEventListener("click", () => {
+          state.preferences.experienceLevel = document.getElementById("ex-lvl").value;
+          state.preferences.yearsExperience = document.getElementById("ex-yrs").value;
+          state.preferences.educationLevel = document.getElementById("ex-edu").value;
+          saveState(); showToast("Experience & skills saved.");
+        });
+      }
+    }
+
+    /* Route: Settings */
+    function renderSettings(main) {
+      main.innerHTML = `
+        <div class="stack" style="max-width:740px;">
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:14px;">Notifications &amp; Privacy</h3>
+            <div class="stack" style="gap:12px;">
+              <label class="checkbox-label"><input type="checkbox" id="st-email" ${state.settings.emailAlerts ? "checked" : ""} /> Job match email alerts (demo preference)</label>
+              <label class="checkbox-label"><input type="checkbox" id="st-digest" ${state.settings.weeklyDigest ? "checked" : ""} /> Weekly application digest</label>
+              <label class="checkbox-label"><input type="checkbox" id="st-rem" ${state.settings.interviewReminders ? "checked" : ""} /> Upcoming interview reminders</label>
+              <label class="checkbox-label"><input type="checkbox" id="st-vis" ${state.settings.profileVisible ? "checked" : ""} /> Allow recruiters to discover my profile</label>
+            </div>
+            <div style="margin-top:16px;"><button type="button" class="btn btn-primary btn-sm" id="st-save-btn">Save Settings</button></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:6px;">Demo Data &amp; Session</h3>
+            <p class="small-text muted-text" style="margin-top:0;">All data is stored locally in your browser's localStorage. Passwords are never saved.</p>
+            <div class="flex-row">
+              <button type="button" class="btn btn-outline btn-sm" id="st-reset-btn">Reset Demo Data</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="st-logout-btn">Logout</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("st-save-btn").addEventListener("click", () => {
+        state.settings = { emailAlerts: document.getElementById("st-email").checked, weeklyDigest: document.getElementById("st-digest").checked, interviewReminders: document.getElementById("st-rem").checked, profileVisible: document.getElementById("st-vis").checked };
+        saveState(); showToast("Settings saved.");
+      });
+      document.getElementById("st-reset-btn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = createDefaultState(); state.isAuthenticated = true; state.onboardingCompleted = true;
+        saveState(); showToast("Demo data reset to defaults."); renderAppView();
+      });
+      document.getElementById("st-logout-btn").addEventListener("click", handleLogout);
+    }
+
+    /* Bootstrapping & Preloader */
+    document.addEventListener("DOMContentLoaded", () => {
+      initHomepage();
+      initAuth();
+      initOnboardingControls();
+
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      document.getElementById("modal-overlay").addEventListener("click", e => { if (e.target.id === "modal-overlay") closeModal(); });
+      document.querySelectorAll("[data-route]").forEach(link => link.addEventListener("click", e => { e.preventDefault(); navigateTo(link.dataset.route); }));
+
+      document.getElementById("sidebar-collapse-btn").addEventListener("click", () => {
+        state.sidebarCollapsed = !state.sidebarCollapsed;
+        document.getElementById("sidebar").classList.toggle("collapsed", state.sidebarCollapsed);
+        saveState();
+      });
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        document.getElementById("sidebar").classList.add("mobile-open");
+        document.getElementById("sidebar-backdrop").classList.remove("hidden");
+      });
+      const closeMobileMenu = () => {
+        document.getElementById("sidebar").classList.remove("mobile-open");
+        document.getElementById("sidebar-backdrop").classList.add("hidden");
+      };
+      document.getElementById("sidebar-close-mobile").addEventListener("click", closeMobileMenu);
+      document.getElementById("sidebar-backdrop").addEventListener("click", closeMobileMenu);
+      document.getElementById("sidebar-logout-btn").addEventListener("click", handleLogout);
+      document.getElementById("topbar-upload-btn").addEventListener("click", () => {
+        openModal("Upload Resume", `<div id="modal-upload-slot"></div>`, `<button type="button" class="btn btn-outline" onclick="closeModal()">Done</button>`);
+        renderResumeUploadWidget(document.getElementById("modal-upload-slot"), false);
+      });
+
+      renderAppView();
+
+      // Smooth fade-out for preloader
+      setTimeout(() => {
+        const preloader = document.getElementById("preloader");
+        if (preloader) preloader.classList.add("fade-out");
+        setTimeout(() => preloader?.remove(), 500);
+      }, 650);
+    });
+  </script>
+</body>
+</html>
